@@ -1,0 +1,29 @@
+name: Botón de pronóstico en el dashboard
+
+on:
+  push:
+    branches: [main]
+    paths: [index.html]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: boton
+  cancel-in-progress: false
+
+jobs:
+  boton:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python pronostico/boton.py
+      - name: Guardar
+        run: |
+          git config user.name "pronostico-bot"
+          git config user.email "pronostico-bot@users.noreply.github.com"
+          git add index.html
+          git diff --cached --quiet && exit 0
+          git commit -m "Agregar botón de pronóstico al dashboard"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 15; done
