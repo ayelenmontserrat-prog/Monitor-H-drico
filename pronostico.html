@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pronóstico Barranqueras — Monitor Hídrico NEA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap">
+<style>
+:root{--page:#EEF1F5;--surf:#FCFCFB;--surf2:#F2F5F8;--ink1:#0B0B0B;--ink2:#52514E;--ink3:#898781;--border:rgba(11,11,11,.09);--grid:#E1E0D9;--parana:#1BAF7A;--rios:#2A78D6;--lluvia:#4A3AA7;--ina:#EB6834;--al:#EDA100;--ev:#C83030;--ff-cond:'Barlow Condensed','Arial Narrow',sans-serif;--ff-mono:'IBM Plex Mono','Courier New',monospace;--ff-body:'Inter',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{--page:#0D0D0D;--surf:#1A1A19;--surf2:#222220;--ink1:#fff;--ink2:#C3C2B7;--ink3:#898781;--border:rgba(255,255,255,.09);--grid:#2C2C2A;--parana:#199E70;--rios:#3987E5;--lluvia:#9085E9;--ina:#D95926;--al:#FAB219;--ev:#E66767}}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--page);color:var(--ink1);font:13px/1.5 var(--ff-body);-webkit-font-smoothing:antialiased}
+.hdr{background:var(--surf);border-bottom:1px solid var(--border);padding:13px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.hdr-name{font:700 22px/1 var(--ff-cond);letter-spacing:.12em}
+.hdr-dept{font-size:11px;color:var(--ink3)}
+.hdr a{font:600 13px var(--ff-cond);letter-spacing:.08em;color:var(--ink2);text-decoration:none;border:1px solid var(--border);padding:5px 10px;border-radius:4px;background:var(--surf2)}
+.content{max-width:1100px;margin:0 auto;padding:18px 16px 40px;display:flex;flex-direction:column;gap:14px}
+.panel{background:var(--surf);border:1px solid var(--border);border-radius:5px;padding:16px 18px}
+.sec-title{font:700 13px var(--ff-cond);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+.exp{display:inline-block;margin-left:8px;font:600 10px var(--ff-cond);letter-spacing:.1em;color:var(--lluvia);border:1px solid var(--lluvia);border-radius:3px;padding:1px 6px;vertical-align:2px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.kpi{background:var(--surf2);border-radius:5px;padding:10px 12px}
+.kpi-l{font-size:11px;color:var(--ink3)}
+.kpi-v{font:700 28px/1.1 var(--ff-cond);font-variant-numeric:tabular-nums}
+.kpi-s{font-size:11px;color:var(--ink2)}
+.ch{position:relative;height:340px;margin-top:10px}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-variant-numeric:tabular-nums}
+th{font:600 11px var(--ff-cond);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);text-align:right;padding:6px 8px;border-bottom:1px solid var(--border)}
+th:first-child,td:first-child{text-align:left}
+td{font-family:var(--ff-mono);font-size:12.5px;text-align:right;padding:6px 8px;border-bottom:1px solid var(--border)}
+td .rg{color:var(--ink3);font-size:11px;display:block}
+.al{color:var(--al);font-weight:600}.ev{color:var(--ev);font-weight:700}
+.note{font-size:12px;color:var(--ink2);margin:8px 0 0}
+.rain{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:10px}
+.rain div{background:var(--surf2);border-radius:5px;padding:8px 10px}
+.rain b{font:700 22px var(--ff-cond)}
+.foot{font-size:11px;color:var(--ink3);text-align:center}
+@media(max-width:600px){.ch{height:280px}.hdr{padding:12px 14px}td,th{padding:5px 4px}}
+</style>
+</head>
+<body>
+<header class="hdr">
+ <div><div class="hdr-name">MONITOR HÍDRICO NEA</div><div class="hdr-dept">Pronóstico de altura — río Paraná en Barranqueras</div></div>
+ <a href="./index.html">← Alturas actuales</a>
+</header>
+<main class="content">
+ <section class="panel">
+  <span class="sec-title">Pronóstico a 7 días</span><span class="exp">ESTIMACIÓN EXPERIMENTAL</span>
+  <div class="kpis" id="kpis"></div>
+  <div class="ch"><canvas id="chart"></canvas></div>
+  <p class="note" id="nota-esc"></p>
+ </section>
+ <section class="panel">
+  <span class="sec-title">Tabla del pronóstico</span>
+  <table id="tabla"></table>
+  <p class="note">Rango probable: 8 de cada 10 veces el valor real cayó dentro de ese intervalo en crecidas anteriores (2018–2026, río por encima de 5 m).</p>
+ </section>
+ <section class="panel">
+  <span class="sec-title">Lluvia pronosticada próximos 7 días por cuenca</span>
+  <div class="rain" id="lluvia"></div>
+  <p class="note">Promedio de los modelos GFS (NOAA) y ECMWF. Entre paréntesis: GFS / ECMWF.</p>
+ </section>
+ <section class="panel">
+  <span class="sec-title">¿Qué tan confiable es?</span>
+  <p class="note" id="confianza"></p>
+  <p class="note"><b>Cómo funciona:</b> el modelo aprende de 30 años de alturas de Prefectura (Barranqueras, Corrientes, Paso de la Patria, Itatí, Ituzaingó, Posadas, Puerto Iguazú y Puerto Pilcomayo), el caudal erogado por Yacyretá y la lluvia en las cuencas del Paraná, Iguazú y Paraguay. Se actualiza todos los días con el dato de las 00 h. No reemplaza al pronóstico oficial del INA.</p>
+ </section>
+ <p class="foot" id="foot"></p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+const CS=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const f2=v=>v==null?'—':v.toFixed(2).replace('.',',');
+const dm=iso=>{const[,m,d]=iso.split('-');return `${+d}/${+m}`};
+const cls=(v,a,e)=>v>=e?'ev':v>=a?'al':'';
+const NOM={PR_medio:'Paraná medio',Iguazu:'Iguazú',PY_medio:'Paraguay medio',PR_alto:'Paraná alto (Brasil)',PY_alto:'Paraguay alto'};
+Promise.all([fetch('pronostico.json?'+Date.now()).then(r=>r.json()),fetch('pronostico/ina.json?'+Date.now()).then(r=>r.json()).catch(()=>null)]).then(([P,I])=>{
+ const A=P.alerta,E=P.evacuacion,R=P.escenarios.solo_rios,L=P.escenarios.con_lluvia;
+ const last7R=R[R.length-1],last7L=L[L.length-1];
+ const mxL=L.reduce((a,b)=>b.altura>a.altura?b:a);
+ document.getElementById('kpis').innerHTML=`
+  <div class="kpi"><div class="kpi-l">Última altura (${dm(P.ultimo_dato)}, 00 h)</div><div class="kpi-v ${cls(P.ultima_altura,A,E)}">${f2(P.ultima_altura)} m</div><div class="kpi-s">Alerta ${f2(A)} · Evacuación ${f2(E)}</div></div>
+  <div class="kpi"><div class="kpi-l">Ríos + lluvia pronosticada · ${dm(last7L.fecha)}</div><div class="kpi-v ${cls(last7L.altura,A,E)}">${f2(last7L.altura)} m</div><div class="kpi-s">rango ${f2(last7L.min)} – ${f2(last7L.max)}</div></div>
+  <div class="kpi"><div class="kpi-l">Solo ríos · ${dm(last7R.fecha)}</div><div class="kpi-v ${cls(last7R.altura,A,E)}">${f2(last7R.altura)} m</div><div class="kpi-s">rango ${f2(last7R.min)} – ${f2(last7R.max)}</div></div>`+
+  (I?`<div class="kpi"><div class="kpi-l">INA (emitido ${dm(I.emitido)}) · ${dm(I.pronosticos[0].fecha)}</div><div class="kpi-v ${cls(I.pronosticos[0].central,A,E)}">${f2(I.pronosticos[0].central)} m</div><div class="kpi-s">rango ${f2(I.pronosticos[0].min)} – ${f2(I.pronosticos[0].max)}</div></div>`:'');
+ const supera=L.find(x=>x.altura>=E);
+ document.getElementById('nota-esc').innerHTML=`<b>Dos escenarios:</b> “solo ríos” usa lo que ya viene por el río; “ríos + lluvia” suma la lluvia pronosticada en las cuencas.`+
+  (supera?` Con lluvia, el modelo ubica a Barranqueras <span class="ev">en nivel de evacuación desde el ${dm(supera.fecha)}</span>.`:'');
+ // tabla
+ let t=`<tr><th>Fecha</th><th>Solo ríos</th><th>Ríos + lluvia</th>${I?'<th>INA</th>':''}</tr>`;
+ L.forEach((l,i)=>{const r=R[i]||{};const ina=I&&I.pronosticos.find(p=>p.fecha===l.fecha);
+  t+=`<tr><td>${dm(l.fecha)}</td><td class="${cls(r.altura,A,E)}">${f2(r.altura)}<span class="rg">${f2(r.min)}–${f2(r.max)}</span></td><td class="${cls(l.altura,A,E)}">${f2(l.altura)}<span class="rg">${f2(l.min)}–${f2(l.max)}</span></td>${I?`<td>${ina?`<span class="${cls(ina.central,A,E)}">${f2(ina.central)}</span><span class="rg">${f2(ina.min)}–${f2(ina.max)}</span>`:'—'}</td>`:''}</tr>`});
+ document.getElementById('tabla').innerHTML=t;
+ // lluvia
+ document.getElementById('lluvia').innerHTML=Object.entries(P.lluvia_7d_mm).sort((a,b)=>b[1].promedio-a[1].promedio).map(([k,v])=>`<div><div class="kpi-l">${NOM[k]||k}</div><b>${v.promedio} mm</b> <span class="kpi-s">(${v.gfs} / ${v.ecmwf})</span></div>`).join('');
+ // confianza
+ const v=I&&I.verificacion;
+ document.getElementById('confianza').innerHTML=`Error medio del modelo en 2018–2026: <b>±${R[0].error_medio_cm} cm a 1 día</b>, ±${R[2].error_medio_cm} cm a 3 días y <b>±${R[6].error_medio_cm} cm a 7 días</b>. `+
+  (v?`Comparado con el INA (${v.periodo}, a 4–7 días): INA ±${v.semana1_error_medio_cm} cm, este modelo ±${v.nuestro_semana1_error_medio_cm} cm; el promedio de ambos ±${String(v.promedio_ambos_cm).replace('.',',')} cm. La tendencia del INA a 14 días tuvo ±${v.semana2_error_medio_cm} cm.`:'');
+ document.getElementById('foot').textContent=`Actualizado ${P.emitido} · Datos: INA / Prefectura Naval Argentina, Open-Meteo (ERA5, GFS, ECMWF)`;
+ // gráfico
+ const obs=P.observado.slice(-10);const fechas=[...obs.map(o=>o.fecha),...L.map(l=>l.fecha)];
+ const n=obs.length,pad=a=>Array(n-1).fill(null).concat([obs[n-1].altura],a);
+ const ser=(arr,key)=>pad(arr.map(x=>x[key]));
+ const inaPts=fechas.map(f=>{const p=I&&I.pronosticos.find(q=>q.fecha===f);return p?p.central:null});
+ const g=CS('--grid'),tx=CS('--ink2');
+ new Chart(document.getElementById('chart'),{type:'line',data:{labels:fechas.map(dm),datasets:[
+  {label:'Observado',data:obs.map(o=>o.altura).concat(Array(L.length).fill(null)),borderColor:CS('--parana'),backgroundColor:CS('--parana'),borderWidth:2.5,pointRadius:3,tension:.25},
+  {label:'Rango con lluvia (máx)',data:ser(L,'max'),borderColor:'transparent',backgroundColor:CS('--lluvia')+'22',pointRadius:0,fill:'+1'},
+  {label:'Rango con lluvia (mín)',data:ser(L,'min'),borderColor:'transparent',pointRadius:0,fill:false},
+  {label:'Ríos + lluvia',data:ser(L,'altura'),borderColor:CS('--lluvia'),backgroundColor:CS('--lluvia'),borderWidth:2.5,borderDash:[6,4],pointRadius:3,tension:.25},
+  {label:'Solo ríos',data:ser(R,'altura'),borderColor:CS('--rios'),backgroundColor:CS('--rios'),borderWidth:2,borderDash:[3,3],pointRadius:2,tension:.25},
+  {label:'INA',data:inaPts,borderColor:CS('--ina'),backgroundColor:CS('--ina'),pointStyle:'rectRot',pointRadius:7,showLine:false},
+  {label:'Alerta',data:fechas.map(()=>A),borderColor:CS('--al'),borderWidth:1.2,pointRadius:0},
+  {label:'Evacuación',data:fechas.map(()=>E),borderColor:CS('--ev'),borderWidth:1.2,pointRadius:0}
+ ]},options:{maintainAspectRatio:false,interaction:{mode:'index',intersect:false},spanGaps:false,
+  plugins:{legend:{labels:{color:tx,boxWidth:12,filter:i=>!i.text.startsWith('Rango')}},tooltip:{filter:i=>!i.dataset.label.startsWith('Rango')&&i.raw!=null,callbacks:{label:c=>`${c.dataset.label}: ${f2(c.raw)} m`}}},
+  scales:{x:{grid:{color:g},ticks:{color:tx}},y:{grid:{color:g},ticks:{color:tx,callback:v=>f2(v)},title:{display:true,text:'Altura (m)',color:tx}}}}});
+}).catch(e=>{document.querySelector('.content').insertAdjacentHTML('afterbegin',`<div class="panel">No se pudo cargar el pronóstico (${e}).</div>`)});
+</script>
+</body>
+</html>
