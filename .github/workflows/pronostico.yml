@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: "37 13 * * *"   # todos los días 10:37 hora Argentina (después del dato de las 00 h)
   workflow_dispatch: {}      # botón "Run workflow" para correrlo a mano
+  push:                      # respaldo: cada publicación del Apps Script revisa si falta el pronóstico del día
+    branches: [main]
+    paths: [index.html]
 
 permissions:
   contents: write
@@ -18,14 +21,26 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: ¿Hace falta correr?
+        id: chk
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            python3 pronostico/hace_falta.py && echo "correr=si" >> $GITHUB_OUTPUT || echo "correr=no" >> $GITHUB_OUTPUT
+          else
+            echo "correr=si" >> $GITHUB_OUTPUT
+          fi
+      - if: steps.chk.outputs.correr == 'si'
+        uses: actions/setup-python@v5
         with:
           python-version: "3.11"
           cache: pip
           cache-dependency-path: pronostico/requirements.txt
-      - run: pip install -r pronostico/requirements.txt
-      - run: python pronostico/run.py
-      - name: Guardar resultado
+      - if: steps.chk.outputs.correr == 'si'
+        run: pip install -r pronostico/requirements.txt
+      - if: steps.chk.outputs.correr == 'si'
+        run: python pronostico/run.py
+      - if: steps.chk.outputs.correr == 'si'
+        name: Guardar resultado
         run: |
           git config user.name "pronostico-bot"
           git config user.email "pronostico-bot@users.noreply.github.com"

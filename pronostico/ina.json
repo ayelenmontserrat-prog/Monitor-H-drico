@@ -1,9 +1,9 @@
 {
  "nota": "Último pronóstico publicado por el INA para Barranqueras. Actualizar a mano cuando sale uno nuevo (martes y viernes aprox.).",
- "emitido": "2026-12-09",
+ "emitido": "2026-12-11",
  "pronosticos": [
-  {"fecha": "2026-12-16", "min": 6.40, "central": 6.69, "max": 7.20, "tipo": "semana 1"},
-  {"fecha": "2026-12-23", "min": 7.20, "central": 7.56, "max": 8.00, "tipo": "tendencia semana 2"}
+  {"fecha": "2026-12-15", "min": 6.20, "central": 6.47, "max": 7.00, "tipo": "semana 1"},
+  {"fecha": "2026-12-22", "min": 7.10, "central": 7.37, "max": 7.90, "tipo": "tendencia semana 2"}
  ],
  "verificacion": {
   "periodo": "sep–dic 2026",
