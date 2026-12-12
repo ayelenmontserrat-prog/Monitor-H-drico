@@ -3,7 +3,7 @@
  "rio": "Paraná",
  "alerta": 6.0,
  "evacuacion": 6.5,
- "emitido": "2026-12-12 08:02",
+ "emitido": "2026-12-12 11:17",
  "ultimo_dato": "2026-12-11",
  "ultima_altura": 5.97,
  "observado": [
@@ -173,15 +173,15 @@
     "dias": 3,
     "altura": 6.38,
     "min": 6.27,
-    "max": 6.49,
+    "max": 6.48,
     "error_medio_cm": 9
    },
    {
     "fecha": "2026-12-15",
     "dias": 4,
-    "altura": 6.54,
-    "min": 6.42,
-    "max": 6.67,
+    "altura": 6.53,
+    "min": 6.4,
+    "max": 6.66,
     "error_medio_cm": 13
    },
    {
@@ -195,46 +195,46 @@
    {
     "fecha": "2026-12-17",
     "dias": 6,
-    "altura": 6.83,
-    "min": 6.53,
+    "altura": 6.82,
+    "min": 6.52,
     "max": 7.01,
     "error_medio_cm": 22
    },
    {
     "fecha": "2026-12-18",
     "dias": 7,
-    "altura": 6.97,
-    "min": 6.58,
-    "max": 7.19,
+    "altura": 6.99,
+    "min": 6.6,
+    "max": 7.2,
     "error_medio_cm": 26
    }
   ]
  },
  "lluvia_7d_mm": {
   "PY_alto": {
-   "promedio": 38,
-   "gfs": 35,
+   "promedio": 32,
+   "gfs": 22,
    "ecmwf": 41
   },
   "PY_medio": {
    "promedio": 73,
-   "gfs": 47,
-   "ecmwf": 100
+   "gfs": 50,
+   "ecmwf": 96
   },
   "Iguazu": {
-   "promedio": 105,
-   "gfs": 108,
+   "promedio": 108,
+   "gfs": 113,
    "ecmwf": 102
   },
   "PR_alto": {
-   "promedio": 55,
-   "gfs": 43,
-   "ecmwf": 67
+   "promedio": 70,
+   "gfs": 71,
+   "ecmwf": 70
   },
   "PR_medio": {
-   "promedio": 124,
-   "gfs": 128,
-   "ecmwf": 121
+   "promedio": 122,
+   "gfs": 132,
+   "ecmwf": 111
   }
  }
 }
