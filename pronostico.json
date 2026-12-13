@@ -3,7 +3,7 @@
  "rio": "Paraná",
  "alerta": 6.0,
  "evacuacion": 6.5,
- "emitido": "2026-12-13 02:23",
+ "emitido": "2026-12-13 08:02",
  "ultimo_dato": "2026-12-12",
  "ultima_altura": 5.99,
  "observado": [
@@ -156,7 +156,7 @@
     "fecha": "2026-12-13",
     "dias": 1,
     "altura": 6.12,
-    "min": 6.07,
+    "min": 6.08,
     "max": 6.18,
     "error_medio_cm": 5
    },
@@ -165,76 +165,76 @@
     "dias": 2,
     "altura": 6.29,
     "min": 6.21,
-    "max": 6.38,
+    "max": 6.37,
     "error_medio_cm": 7
    },
    {
     "fecha": "2026-12-15",
     "dias": 3,
     "altura": 6.47,
-    "min": 6.36,
-    "max": 6.58,
+    "min": 6.35,
+    "max": 6.57,
     "error_medio_cm": 9
    },
    {
     "fecha": "2026-12-16",
     "dias": 4,
-    "altura": 6.65,
-    "min": 6.53,
-    "max": 6.78,
+    "altura": 6.64,
+    "min": 6.52,
+    "max": 6.77,
     "error_medio_cm": 13
    },
    {
     "fecha": "2026-12-17",
     "dias": 5,
-    "altura": 6.82,
-    "min": 6.62,
-    "max": 6.96,
+    "altura": 6.81,
+    "min": 6.6,
+    "max": 6.95,
     "error_medio_cm": 18
    },
    {
     "fecha": "2026-12-18",
     "dias": 6,
-    "altura": 6.99,
-    "min": 6.69,
-    "max": 7.18,
+    "altura": 6.98,
+    "min": 6.68,
+    "max": 7.16,
     "error_medio_cm": 22
    },
    {
     "fecha": "2026-12-19",
     "dias": 7,
-    "altura": 7.14,
-    "min": 6.75,
-    "max": 7.35,
+    "altura": 7.1,
+    "min": 6.7,
+    "max": 7.31,
     "error_medio_cm": 26
    }
   ]
  },
  "lluvia_7d_mm": {
   "PY_alto": {
-   "promedio": 47,
-   "gfs": 32,
-   "ecmwf": 62
+   "promedio": 44,
+   "gfs": 23,
+   "ecmwf": 66
   },
   "PY_medio": {
-   "promedio": 78,
-   "gfs": 38,
-   "ecmwf": 119
+   "promedio": 77,
+   "gfs": 43,
+   "ecmwf": 112
   },
   "Iguazu": {
-   "promedio": 84,
-   "gfs": 82,
-   "ecmwf": 86
+   "promedio": 76,
+   "gfs": 60,
+   "ecmwf": 92
   },
   "PR_alto": {
    "promedio": 64,
-   "gfs": 48,
-   "ecmwf": 80
+   "gfs": 49,
+   "ecmwf": 79
   },
   "PR_medio": {
-   "promedio": 104,
-   "gfs": 77,
-   "ecmwf": 131
+   "promedio": 78,
+   "gfs": 71,
+   "ecmwf": 85
   }
  }
 }
