@@ -3,7 +3,7 @@
  "rio": "Paraná",
  "alerta": 6.0,
  "evacuacion": 6.5,
- "emitido": "2026-12-14 11:46",
+ "emitido": "2026-12-14 11:52",
  "ultimo_dato": "2026-12-14",
  "ultima_altura": 6.3,
  "observado": [
@@ -155,50 +155,50 @@
    {
     "fecha": "2026-12-15",
     "dias": 1,
-    "altura": 6.46,
-    "min": 6.41,
-    "max": 6.51,
+    "altura": 6.49,
+    "min": 6.44,
+    "max": 6.54,
     "error_medio_cm": 5
    },
    {
     "fecha": "2026-12-16",
     "dias": 2,
-    "altura": 6.59,
-    "min": 6.51,
-    "max": 6.67,
+    "altura": 6.62,
+    "min": 6.53,
+    "max": 6.71,
     "error_medio_cm": 7
    },
    {
     "fecha": "2026-12-17",
     "dias": 3,
-    "altura": 6.72,
-    "min": 6.61,
-    "max": 6.82,
+    "altura": 6.76,
+    "min": 6.64,
+    "max": 6.88,
     "error_medio_cm": 9
    },
    {
     "fecha": "2026-12-18",
     "dias": 4,
-    "altura": 6.85,
-    "min": 6.71,
-    "max": 6.98,
+    "altura": 6.89,
+    "min": 6.76,
+    "max": 7.02,
     "error_medio_cm": 13
    },
    {
     "fecha": "2026-12-19",
     "dias": 5,
-    "altura": 6.97,
-    "min": 6.77,
-    "max": 7.12,
+    "altura": 6.99,
+    "min": 6.78,
+    "max": 7.13,
     "error_medio_cm": 18
    },
    {
     "fecha": "2026-12-20",
     "dias": 6,
-    "altura": 7.05,
-    "min": 6.77,
+    "altura": 7.06,
+    "min": 6.76,
     "max": 7.25,
-    "error_medio_cm": 23
+    "error_medio_cm": 22
    },
    {
     "fecha": "2026-12-21",
@@ -235,6 +235,11 @@
    "promedio": 67,
    "gfs": 54,
    "ecmwf": 81
+  },
+  "Chaco_E": {
+   "promedio": 58,
+   "gfs": 43,
+   "ecmwf": 72
   }
  }
 }
