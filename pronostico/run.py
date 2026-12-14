@@ -119,9 +119,13 @@ def main():
     hoy = dt.datetime.now(dt.timezone(dt.timedelta(hours=-3))).date()
     D = actualizar_hidro(hoy)
     for c in D: D[c] = D[c].interpolate(limit=3, limit_area="inside")
+    # si a una estación de aguas arriba le falta el dato del día, se usa el último disponible (hasta 2 días)
+    ultimo = D["H_Barr"].last_valid_index()
+    for c in D:
+        if c != "H_Barr": D.loc[:ultimo, c] = D.loc[:ultimo, c].ffill(limit=2)
     R, fut = lluvia(hoy)
     X0 = feats(D); H = D["H_Barr"]
-    t0 = X0.dropna().index.max()                      # último día con todas las estaciones
+    t0 = X0.dropna().index.max()                      # último día con dato en Barranqueras (y aguas arriba)
     # lluvia: histórico + pronóstico (promedio GFS/ECMWF) para armar acumulados futuros
     F = pd.DataFrame({b: fut[b]["prom"] for b in fut})
     R2 = pd.concat([R[R.index < F.index.min()], F]).asfreq("D")
