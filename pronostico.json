@@ -3,14 +3,10 @@
  "rio": "Paraná",
  "alerta": 6.0,
  "evacuacion": 6.5,
- "emitido": "2026-12-13 17:47",
- "ultimo_dato": "2026-12-12",
- "ultima_altura": 5.99,
+ "emitido": "2026-12-13 21:02",
+ "ultimo_dato": "2026-12-13",
+ "ultima_altura": 6.11,
  "observado": [
-  {
-   "fecha": "2026-11-22",
-   "altura": 5.66
-  },
   {
    "fecha": "2026-11-23",
    "altura": 5.62
@@ -90,151 +86,155 @@
   {
    "fecha": "2026-12-12",
    "altura": 5.99
+  },
+  {
+   "fecha": "2026-12-13",
+   "altura": 6.11
   }
  ],
  "escenarios": {
   "solo_rios": [
    {
-    "fecha": "2026-12-13",
+    "fecha": "2026-12-14",
     "dias": 1,
-    "altura": 6.13,
-    "min": 6.08,
-    "max": 6.19,
+    "altura": 6.24,
+    "min": 6.19,
+    "max": 6.3,
     "error_medio_cm": 5
    },
    {
-    "fecha": "2026-12-14",
+    "fecha": "2026-12-15",
     "dias": 2,
-    "altura": 6.26,
-    "min": 6.18,
-    "max": 6.36,
+    "altura": 6.41,
+    "min": 6.33,
+    "max": 6.5,
     "error_medio_cm": 7
    },
    {
-    "fecha": "2026-12-15",
+    "fecha": "2026-12-16",
     "dias": 3,
-    "altura": 6.43,
-    "min": 6.3,
-    "max": 6.55,
+    "altura": 6.54,
+    "min": 6.41,
+    "max": 6.66,
     "error_medio_cm": 9
    },
    {
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "dias": 4,
-    "altura": 6.55,
-    "min": 6.41,
-    "max": 6.7,
+    "altura": 6.64,
+    "min": 6.5,
+    "max": 6.79,
     "error_medio_cm": 14
    },
    {
-    "fecha": "2026-12-17",
+    "fecha": "2026-12-18",
     "dias": 5,
-    "altura": 6.73,
-    "min": 6.53,
-    "max": 6.92,
+    "altura": 6.76,
+    "min": 6.56,
+    "max": 6.95,
     "error_medio_cm": 20
    },
    {
-    "fecha": "2026-12-18",
+    "fecha": "2026-12-19",
     "dias": 6,
-    "altura": 6.83,
+    "altura": 6.84,
     "min": 6.56,
     "max": 7.08,
     "error_medio_cm": 25
    },
    {
-    "fecha": "2026-12-19",
+    "fecha": "2026-12-20",
     "dias": 7,
-    "altura": 6.9,
-    "min": 6.55,
-    "max": 7.16,
+    "altura": 6.86,
+    "min": 6.51,
+    "max": 7.11,
     "error_medio_cm": 30
    }
   ],
   "con_lluvia": [
    {
-    "fecha": "2026-12-13",
+    "fecha": "2026-12-14",
     "dias": 1,
-    "altura": 6.12,
-    "min": 6.08,
-    "max": 6.18,
+    "altura": 6.26,
+    "min": 6.22,
+    "max": 6.32,
     "error_medio_cm": 5
    },
    {
-    "fecha": "2026-12-14",
+    "fecha": "2026-12-15",
     "dias": 2,
-    "altura": 6.27,
-    "min": 6.18,
-    "max": 6.36,
+    "altura": 6.44,
+    "min": 6.35,
+    "max": 6.52,
     "error_medio_cm": 7
    },
    {
-    "fecha": "2026-12-15",
+    "fecha": "2026-12-16",
     "dias": 3,
-    "altura": 6.45,
-    "min": 6.33,
-    "max": 6.55,
+    "altura": 6.55,
+    "min": 6.44,
+    "max": 6.66,
     "error_medio_cm": 9
    },
    {
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "dias": 4,
-    "altura": 6.63,
-    "min": 6.5,
-    "max": 6.75,
+    "altura": 6.71,
+    "min": 6.58,
+    "max": 6.84,
     "error_medio_cm": 13
    },
    {
-    "fecha": "2026-12-17",
+    "fecha": "2026-12-18",
     "dias": 5,
-    "altura": 6.78,
-    "min": 6.58,
-    "max": 6.92,
+    "altura": 6.86,
+    "min": 6.65,
+    "max": 7.0,
     "error_medio_cm": 18
    },
    {
-    "fecha": "2026-12-18",
+    "fecha": "2026-12-19",
     "dias": 6,
-    "altura": 6.98,
-    "min": 6.69,
-    "max": 7.17,
+    "altura": 7.01,
+    "min": 6.71,
+    "max": 7.19,
     "error_medio_cm": 22
    },
    {
-    "fecha": "2026-12-19",
+    "fecha": "2026-12-20",
     "dias": 7,
-    "altura": 7.15,
-    "min": 6.76,
-    "max": 7.36,
+    "altura": 7.16,
+    "min": 6.77,
+    "max": 7.37,
     "error_medio_cm": 26
    }
   ]
  },
  "lluvia_7d_mm": {
   "PY_alto": {
-   "promedio": 49,
+   "promedio": 47,
    "gfs": 40,
-   "ecmwf": 58
+   "ecmwf": 54
   },
   "PY_medio": {
-   "promedio": 116,
-   "gfs": 120,
-   "ecmwf": 111
+   "promedio": 94,
+   "gfs": 72,
+   "ecmwf": 117
   },
   "Iguazu": {
-   "promedio": 99,
-   "gfs": 105,
-   "ecmwf": 92
+   "promedio": 107,
+   "gfs": 112,
+   "ecmwf": 102
   },
   "PR_alto": {
-   "promedio": 71,
-   "gfs": 55,
-   "ecmwf": 87
+   "promedio": 78,
+   "gfs": 71,
+   "ecmwf": 85
   },
   "PR_medio": {
    "promedio": 79,
-   "gfs": 77,
-   "ecmwf": 80
+   "gfs": 64,
+   "ecmwf": 95
   }
  }
 }
