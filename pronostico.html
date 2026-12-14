@@ -74,7 +74,7 @@ const CS=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim(
 const f2=v=>v==null?'—':v.toFixed(2).replace('.',',');
 const dm=iso=>{const[,m,d]=iso.split('-');return `${+d}/${+m}`};
 const cls=(v,a,e)=>v>=e?'ev':v>=a?'al':'';
-const NOM={PR_medio:'Paraná medio',Iguazu:'Iguazú',PY_medio:'Paraguay medio',PR_alto:'Paraná alto (Brasil)',PY_alto:'Paraguay alto'};
+const NOM={PR_medio:'Paraná medio',Iguazu:'Iguazú',PY_medio:'Paraguay medio',PR_alto:'Paraná alto (Brasil)',PY_alto:'Paraguay alto',Chaco_E:'Chaco Este (bajo Bermejo)'};
 Promise.all([fetch('pronostico.json?'+Date.now()).then(r=>r.json()),fetch('pronostico/ina.json?'+Date.now()).then(r=>r.json()).catch(()=>null)]).then(([P,I])=>{
  const A=P.alerta,E=P.evacuacion,R=P.escenarios.solo_rios,L=P.escenarios.con_lluvia;
  const last7R=R[R.length-1],last7L=L[L.length-1];
