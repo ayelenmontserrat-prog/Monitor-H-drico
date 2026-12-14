@@ -3,7 +3,7 @@
  "rio": "Paraná",
  "alerta": 6.0,
  "evacuacion": 6.5,
- "emitido": "2026-12-14 01:34",
+ "emitido": "2026-12-14 08:02",
  "ultimo_dato": "2026-12-13",
  "ultima_altura": 6.11,
  "observado": [
@@ -155,7 +155,7 @@
    {
     "fecha": "2026-12-14",
     "dias": 1,
-    "altura": 6.26,
+    "altura": 6.27,
     "min": 6.22,
     "max": 6.32,
     "error_medio_cm": 5
@@ -164,14 +164,14 @@
     "fecha": "2026-12-15",
     "dias": 2,
     "altura": 6.44,
-    "min": 6.36,
+    "min": 6.35,
     "max": 6.53,
     "error_medio_cm": 7
    },
    {
     "fecha": "2026-12-16",
     "dias": 3,
-    "altura": 6.57,
+    "altura": 6.56,
     "min": 6.45,
     "max": 6.67,
     "error_medio_cm": 9
@@ -180,61 +180,61 @@
     "fecha": "2026-12-17",
     "dias": 4,
     "altura": 6.72,
-    "min": 6.6,
+    "min": 6.59,
     "max": 6.85,
     "error_medio_cm": 13
    },
    {
     "fecha": "2026-12-18",
     "dias": 5,
-    "altura": 6.86,
+    "altura": 6.87,
     "min": 6.66,
-    "max": 7.0,
+    "max": 7.01,
     "error_medio_cm": 18
    },
    {
     "fecha": "2026-12-19",
     "dias": 6,
     "altura": 7.01,
-    "min": 6.71,
+    "min": 6.72,
     "max": 7.2,
     "error_medio_cm": 22
    },
    {
     "fecha": "2026-12-20",
     "dias": 7,
-    "altura": 7.15,
-    "min": 6.76,
-    "max": 7.36,
+    "altura": 7.14,
+    "min": 6.75,
+    "max": 7.35,
     "error_medio_cm": 26
    }
   ]
  },
  "lluvia_7d_mm": {
   "PY_alto": {
-   "promedio": 64,
-   "gfs": 40,
-   "ecmwf": 87
+   "promedio": 47,
+   "gfs": 31,
+   "ecmwf": 64
   },
   "PY_medio": {
-   "promedio": 104,
-   "gfs": 80,
-   "ecmwf": 128
+   "promedio": 91,
+   "gfs": 91,
+   "ecmwf": 90
   },
   "Iguazu": {
-   "promedio": 120,
-   "gfs": 152,
-   "ecmwf": 88
+   "promedio": 118,
+   "gfs": 150,
+   "ecmwf": 86
   },
   "PR_alto": {
-   "promedio": 81,
-   "gfs": 77,
-   "ecmwf": 85
+   "promedio": 94,
+   "gfs": 92,
+   "ecmwf": 96
   },
   "PR_medio": {
-   "promedio": 81,
-   "gfs": 84,
-   "ecmwf": 78
+   "promedio": 75,
+   "gfs": 80,
+   "ecmwf": 71
   }
  }
 }
