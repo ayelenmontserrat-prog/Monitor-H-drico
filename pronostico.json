@@ -3,9 +3,9 @@
  "rio": "Paraná",
  "alerta": 6.0,
  "evacuacion": 6.5,
- "emitido": "2026-12-15 19:57",
- "ultimo_dato": "2026-12-15",
- "ultima_altura": 6.56,
+ "emitido": "2026-12-16 00:10",
+ "ultimo_dato": "2026-12-16",
+ "ultima_altura": 6.7,
  "observado": [
   {
    "fecha": "2026-11-25",
@@ -90,123 +90,159 @@
   {
    "fecha": "2026-12-15",
    "altura": 6.56
+  },
+  {
+   "fecha": "2026-12-16",
+   "altura": 6.7
   }
  ],
  "escenarios": {
   "solo_rios": [
    {
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "dias": 1,
-    "altura": 6.9,
-    "min": 6.85,
-    "max": 6.95,
+    "altura": 7.05,
+    "min": 7.0,
+    "max": 7.11,
     "error_medio_cm": 5
    },
    {
-    "fecha": "2026-12-17",
+    "fecha": "2026-12-18",
     "dias": 2,
-    "altura": 7.33,
-    "min": 7.25,
-    "max": 7.44,
+    "altura": 7.55,
+    "min": 7.47,
+    "max": 7.64,
     "error_medio_cm": 7
    },
    {
-    "fecha": "2026-12-18",
+    "fecha": "2026-12-19",
     "dias": 3,
-    "altura": 7.75,
-    "min": 7.64,
-    "max": 7.88,
+    "altura": 8.02,
+    "min": 7.91,
+    "max": 8.13,
     "error_medio_cm": 9
    },
    {
-    "fecha": "2026-12-19",
-    "dias": 4,
-    "altura": 8.05,
-    "min": 7.92,
-    "max": 8.22,
-    "error_medio_cm": 14
-   },
-   {
     "fecha": "2026-12-20",
-    "dias": 5,
-    "altura": 8.2,
-    "min": 7.98,
-    "max": 8.42,
-    "error_medio_cm": 20
+    "dias": 4,
+    "altura": 8.27,
+    "min": 8.14,
+    "max": 8.4,
+    "error_medio_cm": 13
    },
    {
     "fecha": "2026-12-21",
-    "dias": 6,
-    "altura": 8.25,
-    "min": 7.98,
-    "max": 8.53,
-    "error_medio_cm": 25
+    "dias": 5,
+    "altura": 8.24,
+    "min": 8.02,
+    "max": 8.39,
+    "error_medio_cm": 18
    },
    {
     "fecha": "2026-12-22",
+    "dias": 6,
+    "altura": 8.18,
+    "min": 7.9,
+    "max": 8.36,
+    "error_medio_cm": 22
+   },
+   {
+    "fecha": "2026-12-23",
     "dias": 7,
-    "altura": 8.21,
-    "min": 7.86,
-    "max": 8.47,
+    "altura": 8.02,
+    "min": 7.66,
+    "max": 8.25,
+    "error_medio_cm": 26
+   },
+   {
+    "fecha": "2026-12-24",
+    "dias": 8,
+    "altura": 7.96,
+    "min": 7.56,
+    "max": 8.23,
+    "error_medio_cm": 28
+   },
+   {
+    "fecha": "2026-12-25",
+    "dias": 9,
+    "altura": 8.01,
+    "min": 7.59,
+    "max": 8.37,
     "error_medio_cm": 30
    }
   ],
   "con_lluvia": [
    {
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-17",
     "dias": 1,
-    "altura": 6.9,
-    "min": 6.85,
-    "max": 6.95,
+    "altura": 6.92,
+    "min": 6.87,
+    "max": 6.98,
     "error_medio_cm": 5
    },
    {
-    "fecha": "2026-12-17",
+    "fecha": "2026-12-18",
     "dias": 2,
-    "altura": 7.35,
-    "min": 7.26,
-    "max": 7.44,
+    "altura": 7.4,
+    "min": 7.32,
+    "max": 7.49,
     "error_medio_cm": 7
    },
    {
-    "fecha": "2026-12-18",
+    "fecha": "2026-12-19",
     "dias": 3,
     "altura": 7.75,
-    "min": 7.63,
-    "max": 7.87,
+    "min": 7.65,
+    "max": 7.86,
     "error_medio_cm": 9
    },
    {
-    "fecha": "2026-12-19",
+    "fecha": "2026-12-20",
     "dias": 4,
-    "altura": 7.99,
-    "min": 7.86,
-    "max": 8.12,
+    "altura": 7.97,
+    "min": 7.84,
+    "max": 8.1,
     "error_medio_cm": 13
    },
    {
-    "fecha": "2026-12-20",
+    "fecha": "2026-12-21",
     "dias": 5,
-    "altura": 8.03,
-    "min": 7.83,
-    "max": 8.18,
+    "altura": 7.94,
+    "min": 7.72,
+    "max": 8.09,
     "error_medio_cm": 18
    },
    {
-    "fecha": "2026-12-21",
+    "fecha": "2026-12-22",
     "dias": 6,
-    "altura": 8.0,
-    "min": 7.7,
-    "max": 8.19,
+    "altura": 7.93,
+    "min": 7.65,
+    "max": 8.11,
     "error_medio_cm": 22
    },
    {
-    "fecha": "2026-12-22",
+    "fecha": "2026-12-23",
     "dias": 7,
-    "altura": 8.02,
-    "min": 7.64,
-    "max": 8.25,
-    "error_medio_cm": 25
+    "altura": 7.82,
+    "min": 7.45,
+    "max": 8.05,
+    "error_medio_cm": 26
+   },
+   {
+    "fecha": "2026-12-24",
+    "dias": 8,
+    "altura": 7.81,
+    "min": 7.4,
+    "max": 8.07,
+    "error_medio_cm": 28
+   },
+   {
+    "fecha": "2026-12-25",
+    "dias": 9,
+    "altura": 7.86,
+    "min": 7.44,
+    "max": 8.22,
+    "error_medio_cm": 30
    }
   ]
  },
@@ -241,5 +277,11 @@
    "gfs": 31,
    "ecmwf": 49
   }
- }
+ },
+ "etiquetas": {
+  "solo_rios": "Yacyretá 42.000 m³/s",
+  "con_lluvia": "Más probable (Yacyretá 36.500 m³/s)"
+ },
+ "nota": "Ajuste manual con lecturas de las 22 h del 15/12 y caudales anunciados por la EBY. Días 1 a 3 corregidos por la velocidad de suba observada.",
+ "manual": true
 }

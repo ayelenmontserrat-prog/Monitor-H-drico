@@ -46,7 +46,7 @@ td .rg{color:var(--ink3);font-size:11px;display:block}
 </header>
 <main class="content">
  <section class="panel">
-  <span class="sec-title">Pronóstico a 7 días</span><span class="exp">ESTIMACIÓN EXPERIMENTAL</span>
+  <span class="sec-title" id="titulo-pron">Pronóstico</span><span class="exp">ESTIMACIÓN EXPERIMENTAL</span>
   <div class="kpis" id="kpis"></div>
   <div class="ch"><canvas id="chart"></canvas></div>
   <p class="note" id="nota-esc"></p>
@@ -76,19 +76,19 @@ const dm=iso=>{const[,m,d]=iso.split('-');return `${+d}/${+m}`};
 const cls=(v,a,e)=>v>=e?'ev':v>=a?'al':'';
 const NOM={PR_medio:'Paraná medio',Iguazu:'Iguazú',PY_medio:'Paraguay medio',PR_alto:'Paraná alto (Brasil)',PY_alto:'Paraguay alto',Chaco_E:'Chaco Este (bajo Bermejo)'};
 Promise.all([fetch('pronostico.json?'+Date.now()).then(r=>r.json()),fetch('pronostico/ina.json?'+Date.now()).then(r=>r.json()).catch(()=>null)]).then(([P,I])=>{
- const A=P.alerta,E=P.evacuacion,R=P.escenarios.solo_rios,L=P.escenarios.con_lluvia;
+ const A=P.alerta,E=P.evacuacion,R=P.escenarios.solo_rios,L=P.escenarios.con_lluvia;const ET=Object.assign({solo_rios:'Solo ríos',con_lluvia:'Ríos + lluvia'},P.etiquetas||{});
  const last7R=R[R.length-1],last7L=L[L.length-1];
  const mxL=L.reduce((a,b)=>b.altura>a.altura?b:a);
  document.getElementById('kpis').innerHTML=`
   <div class="kpi"><div class="kpi-l">Última altura (${dm(P.ultimo_dato)}, 00 h)</div><div class="kpi-v ${cls(P.ultima_altura,A,E)}">${f2(P.ultima_altura)} m</div><div class="kpi-s">Alerta ${f2(A)} · Evacuación ${f2(E)}</div></div>
-  <div class="kpi"><div class="kpi-l">Ríos + lluvia pronosticada · ${dm(last7L.fecha)}</div><div class="kpi-v ${cls(last7L.altura,A,E)}">${f2(last7L.altura)} m</div><div class="kpi-s">rango ${f2(last7L.min)} – ${f2(last7L.max)}</div></div>
-  <div class="kpi"><div class="kpi-l">Solo ríos · ${dm(last7R.fecha)}</div><div class="kpi-v ${cls(last7R.altura,A,E)}">${f2(last7R.altura)} m</div><div class="kpi-s">rango ${f2(last7R.min)} – ${f2(last7R.max)}</div></div>`+
+  <div class="kpi"><div class="kpi-l">${ET.con_lluvia} · ${dm(last7L.fecha)}</div><div class="kpi-v ${cls(last7L.altura,A,E)}">${f2(last7L.altura)} m</div><div class="kpi-s">rango ${f2(last7L.min)} – ${f2(last7L.max)}</div></div>
+  <div class="kpi"><div class="kpi-l">${ET.solo_rios} · ${dm(last7R.fecha)}</div><div class="kpi-v ${cls(last7R.altura,A,E)}">${f2(last7R.altura)} m</div><div class="kpi-s">rango ${f2(last7R.min)} – ${f2(last7R.max)}</div></div>`+
   (I?`<div class="kpi"><div class="kpi-l">INA (emitido ${dm(I.emitido)}) · ${dm(I.pronosticos[0].fecha)}</div><div class="kpi-v ${cls(I.pronosticos[0].central,A,E)}">${f2(I.pronosticos[0].central)} m</div><div class="kpi-s">rango ${f2(I.pronosticos[0].min)} – ${f2(I.pronosticos[0].max)}</div></div>`:'');
- const supera=L.find(x=>x.altura>=E);
- document.getElementById('nota-esc').innerHTML=`<b>Dos escenarios:</b> “solo ríos” usa lo que ya viene por el río; “ríos + lluvia” suma la lluvia pronosticada en las cuencas.`+
-  (supera?` Con lluvia, el modelo ubica a Barranqueras <span class="ev">en nivel de evacuación desde el ${dm(supera.fecha)}</span>.`:'');
+ const supera=L.find(x=>x.altura>=E);document.getElementById('titulo-pron').textContent=`Pronóstico a ${L.length} días`;
+ document.getElementById('nota-esc').innerHTML=(P.etiquetas?`<b>Escenarios:</b> ${ET.con_lluvia} y ${ET.solo_rios}. ${P.nota||''}`:`<b>Dos escenarios:</b> “solo ríos” usa lo que ya viene por el río; “ríos + lluvia” suma la lluvia pronosticada en las cuencas.`)+
+  (P.ultima_altura>=E?` Barranqueras <span class="ev">ya está en nivel de evacuación</span> y seguiría por encima durante todo el período.`:(supera?` En el escenario más probable, el modelo ubica a Barranqueras <span class="ev">en nivel de evacuación desde el ${dm(supera.fecha)}</span>.`:''));
  // tabla
- let t=`<tr><th>Fecha</th><th>Solo ríos</th><th>Ríos + lluvia</th>${I?'<th>INA</th>':''}</tr>`;
+ let t=`<tr><th>Fecha</th><th>${ET.solo_rios}</th><th>${ET.con_lluvia}</th>${I?'<th>INA</th>':''}</tr>`;
  L.forEach((l,i)=>{const r=R[i]||{};const ina=I&&I.pronosticos.find(p=>p.fecha===l.fecha);
   t+=`<tr><td>${dm(l.fecha)}</td><td class="${cls(r.altura,A,E)}">${f2(r.altura)}<span class="rg">${f2(r.min)}–${f2(r.max)}</span></td><td class="${cls(l.altura,A,E)}">${f2(l.altura)}<span class="rg">${f2(l.min)}–${f2(l.max)}</span></td>${I?`<td>${ina?`<span class="${cls(ina.central,A,E)}">${f2(ina.central)}</span><span class="rg">${f2(ina.min)}–${f2(ina.max)}</span>`:'—'}</td>`:''}</tr>`});
  document.getElementById('tabla').innerHTML=t;
@@ -107,10 +107,10 @@ Promise.all([fetch('pronostico.json?'+Date.now()).then(r=>r.json()),fetch('prono
  const g=CS('--grid'),tx=CS('--ink2');
  new Chart(document.getElementById('chart'),{type:'line',data:{labels:fechas.map(dm),datasets:[
   {label:'Observado',data:obs.map(o=>o.altura).concat(Array(L.length).fill(null)),borderColor:CS('--parana'),backgroundColor:CS('--parana'),borderWidth:2.5,pointRadius:3,tension:.25},
-  {label:'Rango con lluvia (máx)',data:ser(L,'max'),borderColor:'transparent',backgroundColor:CS('--lluvia')+'22',pointRadius:0,fill:'+1'},
-  {label:'Rango con lluvia (mín)',data:ser(L,'min'),borderColor:'transparent',pointRadius:0,fill:false},
-  {label:'Ríos + lluvia',data:ser(L,'altura'),borderColor:CS('--lluvia'),backgroundColor:CS('--lluvia'),borderWidth:2.5,borderDash:[6,4],pointRadius:3,tension:.25},
-  {label:'Solo ríos',data:ser(R,'altura'),borderColor:CS('--rios'),backgroundColor:CS('--rios'),borderWidth:2,borderDash:[3,3],pointRadius:2,tension:.25},
+  {label:'Rango (máx)',data:ser(L,'max'),borderColor:'transparent',backgroundColor:CS('--lluvia')+'22',pointRadius:0,fill:'+1'},
+  {label:'Rango (mín)',data:ser(L,'min'),borderColor:'transparent',pointRadius:0,fill:false},
+  {label:ET.con_lluvia,data:ser(L,'altura'),borderColor:CS('--lluvia'),backgroundColor:CS('--lluvia'),borderWidth:2.5,borderDash:[6,4],pointRadius:3,tension:.25},
+  {label:ET.solo_rios,data:ser(R,'altura'),borderColor:CS('--rios'),backgroundColor:CS('--rios'),borderWidth:2,borderDash:[3,3],pointRadius:2,tension:.25},
   {label:'INA',data:inaPts,borderColor:CS('--ina'),backgroundColor:CS('--ina'),pointStyle:'rectRot',pointRadius:7,showLine:false},
   {label:'Alerta',data:fechas.map(()=>A),borderColor:CS('--al'),borderWidth:1.2,pointRadius:0},
   {label:'Evacuación',data:fechas.map(()=>E),borderColor:CS('--ev'),borderWidth:1.2,pointRadius:0}
