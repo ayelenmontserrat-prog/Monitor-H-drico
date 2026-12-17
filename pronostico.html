@@ -77,12 +77,12 @@ const cls=(v,a,e)=>v>=e?'ev':v>=a?'al':'';
 const NOM={PR_medio:'Paraná medio',Iguazu:'Iguazú',PY_medio:'Paraguay medio',PR_alto:'Paraná alto (Brasil)',PY_alto:'Paraguay alto',Chaco_E:'Chaco Este (bajo Bermejo)'};
 Promise.all([fetch('pronostico.json?'+Date.now()).then(r=>r.json()),fetch('pronostico/ina.json?'+Date.now()).then(r=>r.json()).catch(()=>null)]).then(([P,I])=>{
  const A=P.alerta,E=P.evacuacion,R=P.escenarios.solo_rios,L=P.escenarios.con_lluvia;const ET=Object.assign({solo_rios:'Solo ríos',con_lluvia:'Ríos + lluvia'},P.etiquetas||{});
- const last7R=R[R.length-1],last7L=L[L.length-1];
+ const pk=a=>a.reduce((x,y)=>y.altura>x.altura?y:x);const last7R=pk(R),last7L=pk(L);
  const mxL=L.reduce((a,b)=>b.altura>a.altura?b:a);
  document.getElementById('kpis').innerHTML=`
   <div class="kpi"><div class="kpi-l">Última altura (${dm(P.ultimo_dato)}, 00 h)</div><div class="kpi-v ${cls(P.ultima_altura,A,E)}">${f2(P.ultima_altura)} m</div><div class="kpi-s">Alerta ${f2(A)} · Evacuación ${f2(E)}</div></div>
-  <div class="kpi"><div class="kpi-l">${ET.con_lluvia} · ${dm(last7L.fecha)}</div><div class="kpi-v ${cls(last7L.altura,A,E)}">${f2(last7L.altura)} m</div><div class="kpi-s">rango ${f2(last7L.min)} – ${f2(last7L.max)}</div></div>
-  <div class="kpi"><div class="kpi-l">${ET.solo_rios} · ${dm(last7R.fecha)}</div><div class="kpi-v ${cls(last7R.altura,A,E)}">${f2(last7R.altura)} m</div><div class="kpi-s">rango ${f2(last7R.min)} – ${f2(last7R.max)}</div></div>`+
+  <div class="kpi"><div class="kpi-l">Pico ${ET.con_lluvia.toLowerCase()} · ${dm(last7L.fecha)}</div><div class="kpi-v ${cls(last7L.altura,A,E)}">${f2(last7L.altura)} m</div><div class="kpi-s">rango ${f2(last7L.min)} – ${f2(last7L.max)}</div></div>
+  <div class="kpi"><div class="kpi-l">Pico ${ET.solo_rios.toLowerCase()} · ${dm(last7R.fecha)}</div><div class="kpi-v ${cls(last7R.altura,A,E)}">${f2(last7R.altura)} m</div><div class="kpi-s">rango ${f2(last7R.min)} – ${f2(last7R.max)}</div></div>`+
   (I?`<div class="kpi"><div class="kpi-l">INA (emitido ${dm(I.emitido)}) · ${dm(I.pronosticos[0].fecha)}</div><div class="kpi-v ${cls(I.pronosticos[0].central,A,E)}">${f2(I.pronosticos[0].central)} m</div><div class="kpi-s">rango ${f2(I.pronosticos[0].min)} – ${f2(I.pronosticos[0].max)}</div></div>`:'');
  const supera=L.find(x=>x.altura>=E);document.getElementById('titulo-pron').textContent=`Pronóstico a ${L.length} días`;
  document.getElementById('nota-esc').innerHTML=(P.etiquetas?`<b>Escenarios:</b> ${ET.con_lluvia} y ${ET.solo_rios}. ${P.nota||''}`:`<b>Dos escenarios:</b> “solo ríos” usa lo que ya viene por el río; “ríos + lluvia” suma la lluvia pronosticada en las cuencas.`)+
