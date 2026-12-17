@@ -130,9 +130,11 @@ def correccion(H, hoy_dato):
     for (esc, k), g in h.groupby(["esc", "dias"]):
         n = len(g)
         if n < MIN_CASOS: continue
-        peso = n / (n + 3)                                  # con pocos casos se corrige menos
-        sesgo = float(np.clip(g.err.mean() * peso, -TOPE, TOPE))
-        disp = float(np.sqrt(np.mean((g.err - g.err.mean()) ** 2) + (g.err.mean() - sesgo) ** 2))
+        w = 0.5 ** ((hoy_dato - g.dato).dt.days / 3.0)      # los errores recientes pesan más (vida media 3 días)
+        m = float(np.average(g.err, weights=w))
+        peso = n / (n + 2)                                  # con pocos casos se corrige menos
+        sesgo = float(np.clip(m * peso, -TOPE, TOPE))
+        disp = float(np.sqrt(np.average((g.err - m) ** 2, weights=w) + (m - sesgo) ** 2))
         out[(esc, int(k))] = dict(sesgo=sesgo, disp=disp, n=n)
     return out
 
@@ -145,6 +147,22 @@ def guardar_historial(dato, emitido, crudos):
         viejo = pd.read_csv(HIST)
         nuevo = pd.concat([viejo[viejo.dato != dato], nuevo])
     nuevo.sort_values(["dato", "esc", "fecha"]).to_csv(HIST, index=False)
+
+
+LECT = DATOS / "lectura_reciente.json"
+
+
+def ajuste_lectura(t0, h0, serie):
+    """Si hay una lectura de Barranqueras posterior a las 00 h del último dato, compara con la trayectoria
+    pronosticada a esa hora y corrige los primeros días (100 % día 1, 50 % día 2, 25 % día 3)."""
+    if not LECT.exists(): return None
+    L = json.load(open(LECT))
+    t = pd.Timestamp(L["fecha_hora"])
+    if not (t0 < t < t0 + pd.Timedelta(days=1)) or not serie: return None
+    frac = (t - t0) / pd.Timedelta(days=1)
+    esperado = h0 + (serie[0]["altura"] - h0) * frac
+    desvio = L["altura"] - esperado
+    return dict(fecha_hora=L["fecha_hora"], altura=L["altura"], esperado=round(esperado, 2), desvio=desvio)
 
 
 def main():
@@ -188,10 +206,18 @@ def main():
             ext = 1.28 * c["disp"]
             e.update(altura=round(a, 2), min=round(a - max(half_lo, ext), 2), max=round(a + max(half_hi, ext), 2))
             if nombre == "con_lluvia": corr_info[e["dias"]] = dict(sesgo_cm=round(c["sesgo"] * 100), n=c["n"])
+    lect = {}
+    for nombre, v in out.items():
+        a = ajuste_lectura(t0, float(H[t0]), v)
+        if not a: continue
+        for e in v:
+            f = {1: 1.0, 2: 0.5, 3: 0.25}.get(e["dias"], 0)
+            if f: e.update(altura=round(e["altura"] + f * a["desvio"], 2), min=round(e["min"] + f * a["desvio"], 2), max=round(e["max"] + f * a["desvio"], 2))
+        if nombre == "con_lluvia": lect = dict(a, desvio_cm=round(a["desvio"] * 100)); lect.pop("desvio")
     obs = H.loc[t0 - pd.Timedelta(days=20):t0].dropna()
     res = dict(
         estacion="Barranqueras", rio="Paraná", alerta=ALERTA, evacuacion=EVAC,
-        emitido=emitido, correccion=corr_info,
+        emitido=emitido, correccion=corr_info, lectura=lect,
         ultimo_dato=t0.date().isoformat(), ultima_altura=round(float(H[t0]), 2),
         observado=[dict(fecha=i.date().isoformat(), altura=round(float(v), 2)) for i, v in obs.items()],
         escenarios=out,
