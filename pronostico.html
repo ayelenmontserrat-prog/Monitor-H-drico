@@ -98,6 +98,7 @@ Promise.all([fetch('pronostico.json?'+Date.now()).then(r=>r.json()),fetch('prono
  const v=I&&I.verificacion;
  document.getElementById('confianza').innerHTML=`Error medio del modelo en 2018–2026: <b>±${R[0].error_medio_cm} cm a 1 día</b>, ±${R[2].error_medio_cm} cm a 3 días y <b>±${R[6].error_medio_cm} cm a 7 días</b>. `+
   (v?`Comparado con el INA (${v.periodo}, a 4–7 días): INA ±${v.semana1_error_medio_cm} cm, este modelo ±${v.nuestro_semana1_error_medio_cm} cm; el promedio de ambos ±${String(v.promedio_ambos_cm).replace('.',',')} cm. La tendencia del INA a 14 días tuvo ±${v.semana2_error_medio_cm} cm.`:'');
+ const CC=P.correccion||{};if(Object.keys(CC).length){document.getElementById('confianza').innerHTML+=` <b>Corrección automática:</b> el pronóstico se ajusta con los errores de los últimos 10 días (`+Object.entries(CC).map(([k,c])=>`${k} d: ${c.sesgo_cm>0?'−':'+'}${Math.abs(c.sesgo_cm)} cm`).join(', ')+`) y el rango se ensancha según esos errores.`;}
  document.getElementById('foot').textContent=`Actualizado ${P.emitido} · Datos: INA / Prefectura Naval Argentina, Open-Meteo (ERA5, GFS, ECMWF)`;
  // gráfico
  const obs=P.observado.slice(-10);const fechas=[...obs.map(o=>o.fecha),...L.map(l=>l.fecha)];

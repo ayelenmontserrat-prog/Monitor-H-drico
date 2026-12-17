@@ -115,6 +115,38 @@ def pronosticar(X, y, x0, H):
     return p, lo, hi, mae
 
 
+HIST = DATOS / "historial_pronosticos.csv"
+VENTANA_DIAS, MIN_CASOS, TOPE = 10, 3, 0.40
+
+
+def correccion(H, hoy_dato):
+    """Sesgo y dispersión recientes del modelo (crudo) por escenario y días de anticipación."""
+    if not HIST.exists(): return {}
+    h = pd.read_csv(HIST, parse_dates=["dato", "fecha"])
+    h = h[(h.dato < hoy_dato) & (h.dato >= hoy_dato - pd.Timedelta(days=VENTANA_DIAS))]
+    h["obs"] = H.reindex(h.fecha).values
+    h = h.dropna(subset=["obs"]); h["err"] = h.altura - h.obs
+    out = {}
+    for (esc, k), g in h.groupby(["esc", "dias"]):
+        n = len(g)
+        if n < MIN_CASOS: continue
+        peso = n / (n + 3)                                  # con pocos casos se corrige menos
+        sesgo = float(np.clip(g.err.mean() * peso, -TOPE, TOPE))
+        disp = float(np.sqrt(np.mean((g.err - g.err.mean()) ** 2) + (g.err.mean() - sesgo) ** 2))
+        out[(esc, int(k))] = dict(sesgo=sesgo, disp=disp, n=n)
+    return out
+
+
+def guardar_historial(dato, emitido, crudos):
+    filas = [dict(emitido=emitido, dato=dato, esc=esc, fecha=e["fecha"], dias=e["dias"], altura=e["altura"], min=e["min"], max=e["max"])
+             for esc, v in crudos.items() for e in v]
+    nuevo = pd.DataFrame(filas)
+    if HIST.exists():
+        viejo = pd.read_csv(HIST)
+        nuevo = pd.concat([viejo[viejo.dato != dato], nuevo])
+    nuevo.sort_values(["dato", "esc", "fecha"]).to_csv(HIST, index=False)
+
+
 def main():
     hoy = dt.datetime.now(dt.timezone(dt.timedelta(hours=-3))).date()
     D = actualizar_hidro(hoy)
@@ -142,10 +174,24 @@ def main():
             h0 = float(H[t0])
             out[nombre].append(dict(fecha=fecha, dias=k, altura=round(h0 + p, 2), min=round(h0 + p + lo, 2),
                                     max=round(h0 + p + hi, 2), error_medio_cm=round(mae * 100)))
+    # --- corrección por errores recientes y rango ensanchado ---
+    emitido = dt.datetime.now(dt.timezone(dt.timedelta(hours=-3))).strftime("%Y-%m-%d %H:%M")
+    guardar_historial(t0.date().isoformat(), emitido, out)
+    C = correccion(H, t0)
+    corr_info = {}
+    for nombre, v in out.items():
+        for e in v:
+            c = C.get((nombre, e["dias"]))
+            if not c: continue
+            a = e["altura"] - c["sesgo"]
+            half_lo, half_hi = e["altura"] - e["min"], e["max"] - e["altura"]
+            ext = 1.28 * c["disp"]
+            e.update(altura=round(a, 2), min=round(a - max(half_lo, ext), 2), max=round(a + max(half_hi, ext), 2))
+            if nombre == "con_lluvia": corr_info[e["dias"]] = dict(sesgo_cm=round(c["sesgo"] * 100), n=c["n"])
     obs = H.loc[t0 - pd.Timedelta(days=20):t0].dropna()
     res = dict(
         estacion="Barranqueras", rio="Paraná", alerta=ALERTA, evacuacion=EVAC,
-        emitido=dt.datetime.now(dt.timezone(dt.timedelta(hours=-3))).strftime("%Y-%m-%d %H:%M"),
+        emitido=emitido, correccion=corr_info,
         ultimo_dato=t0.date().isoformat(), ultima_altura=round(float(H[t0]), 2),
         observado=[dict(fecha=i.date().isoformat(), altura=round(float(v), 2)) for i, v in obs.items()],
         escenarios=out,
