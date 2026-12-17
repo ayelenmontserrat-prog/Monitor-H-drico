@@ -19,7 +19,7 @@ INA = "https://alerta.ina.gob.ar/pub/datos/datos"
 SERIES = {"H_Barr": (20, 2), "H_Ctes": (19, 2), "H_PPatria": (18, 2), "H_Itati": (17, 2),
           "H_Ituz": (15, 2), "Q_YacEf": (88, 4), "H_Pilco": (55, 2), "H_PIguazu": (9, 2), "H_Posadas": (14, 2)}
 ALERTA, EVAC = 6.00, 6.50
-HORIZ = range(1, 8)
+HORIZ = range(1, 15)          # 14 días (el INA publica semana 1 y semana 2)
 S = requests.Session(); S.headers["User-Agent"] = "monitor-hidrico-nea"
 
 
@@ -57,7 +57,7 @@ def lluvia(hoy):
         js = {}
         for m in ["gfs_seamless", "ecmwf_ifs025"]:
             j = get("https://api.open-meteo.com/v1/forecast", params=dict(latitude=lat, longitude=lon, daily="precipitation_sum",
-                    models=m, past_days=60, forecast_days=8, timezone=TZ)).json()
+                    models=m, past_days=60, forecast_days=15, timezone=TZ)).json()
             j = j if isinstance(j, list) else [j]
             js[m] = pd.Series(np.nanmean(np.array([x["daily"]["precipitation_sum"] for x in j], dtype=float), 0),
                               index=pd.to_datetime(j[0]["daily"]["time"]))
