@@ -3,7 +3,7 @@
  "rio": "Paraná",
  "alerta": 6.0,
  "evacuacion": 6.5,
- "emitido": "2026-12-18 10:48",
+ "emitido": "2026-12-18 10:51",
  "correccion": {
   "1": {
    "sesgo_cm": 8,
@@ -31,10 +31,10 @@
   }
  },
  "lectura": {
-  "fecha_hora": "2026-12-18 04:00",
-  "altura": 7.26,
-  "esperado": 7.26,
-  "desvio_cm": 0
+  "fecha_hora": "2026-12-18 10:00",
+  "altura": 7.33,
+  "esperado": 7.32,
+  "desvio_cm": 1
  },
  "ultimo_dato": "2026-12-18",
  "ultima_altura": 7.22,
@@ -129,17 +129,17 @@
    {
     "fecha": "2026-12-19",
     "dias": 1,
-    "altura": 7.44,
-    "min": 7.27,
-    "max": 7.62,
+    "altura": 7.46,
+    "min": 7.29,
+    "max": 7.64,
     "error_medio_cm": 5
    },
    {
     "fecha": "2026-12-20",
     "dias": 2,
-    "altura": 7.69,
-    "min": 7.39,
-    "max": 7.99,
+    "altura": 7.7,
+    "min": 7.4,
+    "max": 8.0,
     "error_medio_cm": 7
    },
    {
@@ -243,17 +243,17 @@
    {
     "fecha": "2026-12-19",
     "dias": 1,
-    "altura": 7.45,
-    "min": 7.29,
-    "max": 7.6,
+    "altura": 7.46,
+    "min": 7.3,
+    "max": 7.61,
     "error_medio_cm": 5
    },
    {
     "fecha": "2026-12-20",
     "dias": 2,
-    "altura": 7.69,
-    "min": 7.42,
-    "max": 7.97,
+    "altura": 7.7,
+    "min": 7.43,
+    "max": 7.98,
     "error_medio_cm": 7
    },
    {
