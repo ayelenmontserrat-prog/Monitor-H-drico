@@ -150,6 +150,7 @@ def guardar_historial(dato, emitido, crudos):
 
 
 LECT = DATOS / "lectura_reciente.json"
+HORA_DATO = 8   # el valor diario que publica el INA coincide con la lectura de Prefectura de las 08 h
 
 
 def ajuste_lectura(t0, h0, serie):
@@ -158,8 +159,9 @@ def ajuste_lectura(t0, h0, serie):
     if not LECT.exists(): return None
     L = json.load(open(LECT))
     t = pd.Timestamp(L["fecha_hora"])
-    if not (t0 < t < t0 + pd.Timedelta(days=1)) or not serie: return None
-    frac = (t - t0) / pd.Timedelta(days=1)
+    base = t0 + pd.Timedelta(hours=HORA_DATO)            # el dato diario del INA corresponde a la lectura de las 08 h
+    if not (base < t < base + pd.Timedelta(days=1)) or not serie: return None
+    frac = (t - base) / pd.Timedelta(days=1)
     esperado = h0 + (serie[0]["altura"] - h0) * frac
     desvio = L["altura"] - esperado
     return dict(fecha_hora=L["fecha_hora"], altura=L["altura"], esperado=round(esperado, 2), desvio=desvio)
