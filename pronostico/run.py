@@ -47,7 +47,26 @@ def actualizar_hidro(hoy):
     return H
 
 
+FUT = DATOS / "lluvia_pronostico.csv"
+
+
 def lluvia(hoy):
+    try:
+        R, fut = lluvia_api(hoy)
+        pd.concat({b: pd.DataFrame(v) for b, v in fut.items()}, axis=1).to_csv(FUT, float_format="%.2f")
+        return R, fut
+    except Exception as e:                                   # Open-Meteo caído o limitando: usar el último pronóstico guardado
+        print("Open-Meteo no respondió, uso el último pronóstico de lluvia guardado:", str(e)[:120])
+        R = pd.read_csv(DATOS / "lluvia_cuencas.csv", index_col=0, parse_dates=True).asfreq("D")
+        F = pd.read_csv(FUT, index_col=0, header=[0, 1], parse_dates=True)
+        F = F[F.index >= pd.Timestamp(hoy)]
+        fut = {b: {c: F[(b, c)] for c in F[b].columns} for b in F.columns.get_level_values(0).unique()}
+        for b in fut:
+            if b not in R: continue
+        return R, fut
+
+
+def lluvia_api(hoy):
     R = pd.read_csv(DATOS / "lluvia_cuencas.csv", index_col=0, parse_dates=True)
     B = json.load(open(DATOS / "cuencas.json"))
     rec, fut = {}, {}
@@ -57,7 +76,7 @@ def lluvia(hoy):
         js = {}
         for m in ["gfs_seamless", "ecmwf_ifs025"]:
             j = get("https://api.open-meteo.com/v1/forecast", params=dict(latitude=lat, longitude=lon, daily="precipitation_sum",
-                    models=m, past_days=60, forecast_days=15, timezone=TZ)).json()
+                    models=m, past_days=10, forecast_days=15, timezone=TZ)).json()
             j = j if isinstance(j, list) else [j]
             js[m] = pd.Series(np.nanmean(np.array([x["daily"]["precipitation_sum"] for x in j], dtype=float), 0),
                               index=pd.to_datetime(j[0]["daily"]["time"]))
