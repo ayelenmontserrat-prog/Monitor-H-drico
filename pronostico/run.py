@@ -153,6 +153,10 @@ def correccion(H, hoy_dato):
         m = float(np.average(g.err, weights=w))
         peso = n / (n + 2)                                  # con pocos casos se corrige menos
         sesgo = float(np.clip(m * peso, -TOPE, TOPE))
+        if k >= 5:
+            # a 5+ días el error reciente vino de lluvia subestimada y de subas de Yacyretá sin aviso;
+            # como ahora la lluvia medida se carga en el modelo, se corrige solo la mitad y con tope de 15 cm
+            sesgo = float(np.clip(sesgo * 0.5, -0.15, 0.15))
         disp = float(np.sqrt(np.average((g.err - m) ** 2, weights=w) + (m - sesgo) ** 2))
         out[(esc, int(k))] = dict(sesgo=sesgo, disp=disp, n=n)
     return out

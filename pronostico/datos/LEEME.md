@@ -8,3 +8,4 @@
 - 13/12/2026, cuenca Chaco_E (bajo Bermejo / riachos, este del Chaco): 135,7 mm (promedio de estaciones APA, MPDES, SMN y Red Comunitaria de Bermejo, ventana 09 h 13/12 – 09 h 14/12). GFS/ECMWF estimaban 21 mm.
 - 13–18/12/2026: PR_medio, PY_medio, Iguazu y Chaco_E (18/12) corregidas con lluvia SYNOP de Ogimet (Resistencia, Corrientes, Posadas, Encarnación, Oberá, Asunción, Concepción, Formosa, P. J. Caballero, Iguazú Aero). Mezcla 70 % estaciones / 30 % modelo con 3 o más estaciones; 50/50 con 1–2.
 - 19/12/2026: caudal Yacyretá 38.800 m³/s (afluente previsto por la EBY, resumen ejecutivo N° 6176; el embalse viene bajando, así que lo erogado es igual o mayor).
+- 19–20/12/2026: lluvia corregida con Ogimet (poca lluvia; Concepción 164 mm el 19/12).
