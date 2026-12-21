@@ -3,7 +3,7 @@
  "rio": "Paraná",
  "alerta": 6.0,
  "evacuacion": 6.5,
- "emitido": "2026-12-21 14:03",
+ "emitido": "2026-12-21 15:32",
  "correccion": {
   "1": {
    "sesgo_cm": 9,
@@ -282,9 +282,9 @@
    {
     "fecha": "2026-12-27",
     "dias": 6,
-    "altura": 8.34,
-    "min": 7.94,
-    "max": 8.74,
+    "altura": 8.35,
+    "min": 7.95,
+    "max": 8.75,
     "error_medio_cm": 22
    },
    {
@@ -298,7 +298,7 @@
    {
     "fecha": "2026-12-29",
     "dias": 8,
-    "altura": 8.25,
+    "altura": 8.26,
     "min": 7.87,
     "max": 8.56,
     "error_medio_cm": 28
@@ -306,57 +306,57 @@
    {
     "fecha": "2026-12-30",
     "dias": 9,
-    "altura": 8.18,
-    "min": 7.74,
-    "max": 8.54,
+    "altura": 8.23,
+    "min": 7.79,
+    "max": 8.58,
     "error_medio_cm": 31
    },
    {
     "fecha": "2026-12-31",
     "dias": 10,
-    "altura": 8.09,
-    "min": 7.56,
-    "max": 8.51,
+    "altura": 8.08,
+    "min": 7.55,
+    "max": 8.5,
     "error_medio_cm": 34
    },
    {
     "fecha": "2027-01-01",
     "dias": 11,
-    "altura": 8.1,
-    "min": 7.56,
-    "max": 8.56,
+    "altura": 8.06,
+    "min": 7.52,
+    "max": 8.52,
     "error_medio_cm": 36
    },
    {
     "fecha": "2027-01-02",
     "dias": 12,
-    "altura": 8.14,
-    "min": 7.61,
-    "max": 8.67,
+    "altura": 8.11,
+    "min": 7.58,
+    "max": 8.64,
     "error_medio_cm": 39
    },
    {
     "fecha": "2027-01-03",
     "dias": 13,
-    "altura": 8.05,
-    "min": 7.5,
-    "max": 8.65,
+    "altura": 7.97,
+    "min": 7.42,
+    "max": 8.57,
     "error_medio_cm": 41
    },
    {
     "fecha": "2027-01-04",
     "dias": 14,
-    "altura": 8.0,
-    "min": 7.45,
-    "max": 8.6,
+    "altura": 7.95,
+    "min": 7.41,
+    "max": 8.55,
     "error_medio_cm": 42
    }
   ]
  },
  "lluvia_7d_mm": {
   "PY_alto": {
-   "promedio": 11,
-   "gfs": 9,
+   "promedio": 8,
+   "gfs": 4,
    "ecmwf": 12
   },
   "PY_medio": {
@@ -365,23 +365,23 @@
    "ecmwf": 17
   },
   "Iguazu": {
-   "promedio": 49,
-   "gfs": 69,
+   "promedio": 36,
+   "gfs": 44,
    "ecmwf": 29
   },
   "PR_alto": {
-   "promedio": 13,
-   "gfs": 16,
+   "promedio": 12,
+   "gfs": 15,
    "ecmwf": 10
   },
   "PR_medio": {
-   "promedio": 27,
-   "gfs": 11,
+   "promedio": 30,
+   "gfs": 17,
    "ecmwf": 42
   },
   "Chaco_E": {
-   "promedio": 24,
-   "gfs": 12,
+   "promedio": 27,
+   "gfs": 18,
    "ecmwf": 37
   }
  }
