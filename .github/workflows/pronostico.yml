@@ -44,7 +44,7 @@ jobs:
         run: |
           git config user.name "pronostico-bot"
           git config user.email "pronostico-bot@users.noreply.github.com"
-          git add pronostico.json pronostico/datos
+          git add pronostico.json pronostico_*.json pronostico/datos
           git diff --cached --quiet && exit 0
           git commit -m "Pronóstico Barranqueras $(TZ=America/Argentina/Buenos_Aires date '+%Y-%m-%d %H:%M')"
           for i in 1 2 3; do git pull --rebase && git push && break; sleep 15; done

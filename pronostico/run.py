@@ -17,7 +17,9 @@ TZ = "America/Argentina/Cordoba"
 INA = "https://alerta.ina.gob.ar/pub/datos/datos"
 # columna: (siteCode, varId)   varId 2 = altura, 4 = caudal
 SERIES = {"H_Barr": (20, 2), "H_Ctes": (19, 2), "H_PPatria": (18, 2), "H_Itati": (17, 2),
-          "H_Ituz": (15, 2), "Q_YacEf": (88, 4), "H_Pilco": (55, 2), "H_PIguazu": (9, 2), "H_Posadas": (14, 2)}
+          "H_Ituz": (15, 2), "Q_YacEf": (88, 4), "H_Pilco": (55, 2), "H_PIguazu": (9, 2), "H_Posadas": (14, 2),
+          "H_Bermejo": (58, 2), "H_Formosa": (57, 2)}
+LP_SITE = 6511   # Paraguay - Las Palmas (RHN, horaria): se toma el promedio de 07 a 09 h
 ALERTA, EVAC = 6.00, 6.50
 HORIZ = range(1, 15)          # 14 días (el INA publica semana 1 y semana 2)
 S = requests.Session(); S.headers["User-Agent"] = "monitor-hidrico-nea"
@@ -42,6 +44,16 @@ def actualizar_hidro(hoy):
         d = pd.read_csv(io.StringIO("\n".join(lines)), header=None)
         s = pd.Series(d[3].values, index=pd.to_datetime(d[1]).dt.normalize()).groupby(level=0).mean()
         H = H.reindex(H.index.union(s.index)); H.loc[s.index, col] = s.values
+    try:
+        url = f"{INA}&timeStart={ini}&timeEnd={(hoy + dt.timedelta(days=1)).isoformat()}&siteCode={LP_SITE}&varId=2&format=csv"
+        lines = [l for l in get(url).text.splitlines() if l[:1].isdigit()]
+        d = pd.read_csv(io.StringIO("\n".join(lines)), header=None)
+        t = pd.to_datetime(d[1]); v = pd.Series(d[3].values, index=t)
+        v = v[(v.index.hour >= 7) & (v.index.hour <= 9)]
+        s = v.groupby(v.index.normalize()).mean()
+        H = H.reindex(H.index.union(s.index)); H.loc[s.index, "H_LP"] = s.values
+    except Exception as e:
+        print("Las Palmas sin datos:", str(e)[:100])
     H = H.sort_index().asfreq("D")
     H.to_csv(DATOS / "hidro_historico.csv", float_format="%.3f")
     return H
@@ -190,9 +202,81 @@ def ajuste_lectura(t0, h0, serie):
     return dict(fecha_hora=L["fecha_hora"], altura=L["altura"], esperado=round(esperado, 2), desvio=desvio)
 
 
+PY_EST = {"bermejo": dict(nombre="Puerto Bermejo", rio="Paraguay", alerta=6.50, evacuacion=7.00, col="H_Bermejo"),
+          "laspalmas": dict(nombre="Las Palmas", rio="Paraguay", alerta=6.50, evacuacion=7.00, col="H_LP")}
+
+
+def feats_py(D):
+    T = "H_Bermejo"; X = pd.DataFrame(index=D.index)
+    for c, lags in [(T, [0, 1, 2, 3, 5, 7]), ("H_Formosa", [0, 1, 3]), ("H_Pilco", [0, 1, 3, 7]), ("H_Barr", [0, 1, 3]), ("Q_YacEf", [0, 3, 7])]:
+        for l in lags: X[f"{c}_l{l}"] = D[c].shift(l)
+    for c in [T, "H_Formosa", "H_Pilco", "H_Barr"]:
+        for k in [1, 3]: X[f"d{k}_{c}"] = D[c] - D[c].shift(k)
+    doy = D.index.dayofyear; X["sin"] = np.sin(2 * np.pi * doy / 365.25); X["cos"] = np.cos(2 * np.pi * doy / 365.25)
+    return X
+
+
+def guardar_estacion(clave, cfg, t0, h0, filas, Dobs, emitido, nota):
+    obs = Dobs.loc[t0 - pd.Timedelta(days=20):t0].dropna()
+    res = dict(estacion=cfg["nombre"], rio=cfg["rio"], alerta=cfg["alerta"], evacuacion=cfg["evacuacion"], emitido=emitido,
+               ultimo_dato=t0.date().isoformat(), ultima_altura=round(float(h0), 2), nota=nota,
+               observado=[dict(fecha=i.date().isoformat(), altura=round(float(v), 2)) for i, v in obs.items()],
+               escenarios=dict(con_lluvia=filas), etiquetas=dict(con_lluvia="Pronóstico"))
+    json.dump(res, open(BASE.parent / f"pronostico_{clave}.json", "w"), ensure_ascii=False, indent=1)
+
+
+def pronostico_paraguay(Draw, D, RR, barr, emitido):
+    """Puerto Bermejo: modelo propio. Las Palmas: encadenada a Barranqueras y Bermejo."""
+    cuencas = [b for b in ["PY_medio", "PY_alto", "Chaco_E"] if b in RR]
+    RP = RR[cuencas]
+    # --- Puerto Bermejo ---
+    B = D["H_Bermejo"]; tB = Draw["H_Bermejo"].last_valid_index()
+    X0 = feats_py(D); idx = X0.index.union(RP.index)
+    XP = pd.concat([X0.reindex(idx), rain_past(RP).reindex(idx)], axis=1)
+    fb = []
+    for k in HORIZ:
+        y = (B.shift(-k) - B).reindex(idx); X = pd.concat([XP, rain_fut(RP, k).reindex(idx)], axis=1)
+        x0 = X.loc[[tB]]
+        if x0.isna().any(axis=None): continue
+        p, lo, hi, mae = pronosticar(X, y, x0, B)
+        b0 = float(B[tB])
+        fb.append(dict(fecha=(tB + pd.Timedelta(days=k)).date().isoformat(), dias=k, altura=round(b0 + p, 2), min=round(b0 + p + lo, 2), max=round(b0 + p + hi, 2), error_medio_cm=round(mae * 100)))
+    guardar_estacion("bermejo", PY_EST["bermejo"], tB, B[tB], fb, Draw["H_Bermejo"], emitido,
+                     "Modelo propio entrenado con alturas de Prefectura desde 1990 (Bermejo, Formosa, Pilcomayo), Barranqueras, Yacyretá y lluvia en las cuencas del Paraguay y el este del Chaco.")
+    # --- Las Palmas (encadenada) ---
+    L = Draw["H_LP"]; tL = L.last_valid_index()
+    if tL is None or not fb: return
+    def serie(obs, pron):
+        s = obs.dropna().copy()
+        for e in pron: s.loc[pd.Timestamp(e["fecha"])] = e["altura"]
+        return s.sort_index()
+    def semi(pron):
+        return {pd.Timestamp(e["fecha"]): (e["max"] - e["min"]) / 2 for e in pron}
+    SB, SBa = serie(Draw["H_Bermejo"], fb), serie(Draw["H_Barr"], barr)
+    hB, hBa = semi(fb), semi(barr)
+    Di = D.loc["2023-02-01":]
+    fl = []
+    for k in HORIZ:
+        d = pd.DataFrame({"LP": Di["H_LP"].shift(-k) - Di["H_LP"], "B": Di["H_Bermejo"].shift(-k) - Di["H_Bermejo"],
+                          "Ba": Di["H_Barr"].shift(-k) - Di["H_Barr"]}).dropna()
+        if len(d) < 200: continue
+        A = np.c_[d.B, d.Ba, np.ones(len(d))]; coef, *_ = np.linalg.lstsq(A, d.LP.values, rcond=None)
+        r = d.LP.values - A @ coef; sd = float(np.std(r)); mae_r = float(np.mean(np.abs(r)))
+        f = tL + pd.Timedelta(days=k)
+        if f not in SB.index or f not in SBa.index or tL not in SB.index or tL not in SBa.index: continue
+        dl = coef[0] * (SB[f] - SB[tL]) + coef[1] * (SBa[f] - SBa[tL]) + coef[2]
+        a = float(L[tL]) + dl
+        half = 1.28 * sd + abs(coef[0]) * hB.get(f, 0) + abs(coef[1]) * hBa.get(f, 0)
+        err = np.sqrt(mae_r ** 2 + (coef[0] * hB.get(f, 0) / 1.28) ** 2 + (coef[1] * hBa.get(f, 0) / 1.28) ** 2)
+        fl.append(dict(fecha=f.date().isoformat(), dias=k, altura=round(a, 2), min=round(a - half, 2), max=round(a + half, 2), error_medio_cm=round(err * 100)))
+    guardar_estacion("laspalmas", PY_EST["laspalmas"], tL, L[tL], fl, Draw["H_LP"], emitido,
+                     "Pronóstico encadenado: la variación de Las Palmas se calcula con la de Barranqueras (efecto de remanso del Paraná) y la de Puerto Bermejo, ajustada con los datos horarios de Las Palmas desde 2023.")
+
+
 def main():
     hoy = dt.datetime.now(dt.timezone(dt.timedelta(hours=-3))).date()
     D = actualizar_hidro(hoy)
+    Draw = D.copy()
     for c in D: D[c] = D[c].interpolate(limit=3, limit_area="inside")
     # si a una estación de aguas arriba le falta el dato del día, se usa el último disponible (hasta 2 días)
     ultimo = D["H_Barr"].last_valid_index()
@@ -251,6 +335,10 @@ def main():
                               ecmwf=round(float(fut[b]["ecmwf_ifs025"].iloc[:7].sum()))) for b in fut},
     )
     json.dump(res, open(SALIDA, "w"), ensure_ascii=False, indent=1)
+    try:
+        pronostico_paraguay(Draw, D, R2, out["con_lluvia"], emitido)
+    except Exception as e:
+        print("No se pudo pronosticar el Paraguay:", e)
     print(json.dumps(res["escenarios"], indent=1))
 
 
