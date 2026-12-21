@@ -3,7 +3,7 @@
  "rio": "Paraguay",
  "alerta": 6.5,
  "evacuacion": 7.0,
- "emitido": "2026-12-21 13:58",
+ "emitido": "2026-12-21 14:03",
  "ultimo_dato": "2026-12-21",
  "ultima_altura": 8.44,
  "nota": "Pronóstico encadenado: la variación de Las Palmas se calcula con la de Barranqueras (efecto de remanso del Paraná) y la de Puerto Bermejo, ajustada con los datos horarios de Las Palmas desde 2023.",
@@ -130,9 +130,9 @@
    {
     "fecha": "2026-12-26",
     "dias": 5,
-    "altura": 8.91,
-    "min": 8.32,
-    "max": 9.5,
+    "altura": 8.92,
+    "min": 8.33,
+    "max": 9.51,
     "error_medio_cm": 29
    },
    {
@@ -146,24 +146,24 @@
    {
     "fecha": "2026-12-28",
     "dias": 7,
-    "altura": 9.09,
+    "altura": 9.1,
     "min": 8.56,
-    "max": 9.62,
+    "max": 9.63,
     "error_medio_cm": 25
    },
    {
     "fecha": "2026-12-29",
     "dias": 8,
-    "altura": 8.98,
-    "min": 8.43,
-    "max": 9.53,
+    "altura": 8.99,
+    "min": 8.44,
+    "max": 9.54,
     "error_medio_cm": 24
    },
    {
     "fecha": "2026-12-30",
     "dias": 9,
     "altura": 8.95,
-    "min": 8.34,
+    "min": 8.33,
     "max": 9.57,
     "error_medio_cm": 28
    },
@@ -171,7 +171,7 @@
     "fecha": "2026-12-31",
     "dias": 10,
     "altura": 8.89,
-    "min": 8.18,
+    "min": 8.19,
     "max": 9.59,
     "error_medio_cm": 32
    },
@@ -179,32 +179,32 @@
     "fecha": "2027-01-01",
     "dias": 11,
     "altura": 8.96,
-    "min": 8.22,
-    "max": 9.69,
+    "min": 8.23,
+    "max": 9.7,
     "error_medio_cm": 33
    },
    {
     "fecha": "2027-01-02",
     "dias": 12,
-    "altura": 8.98,
-    "min": 8.22,
-    "max": 9.75,
+    "altura": 9.0,
+    "min": 8.24,
+    "max": 9.77,
     "error_medio_cm": 35
    },
    {
     "fecha": "2027-01-03",
     "dias": 13,
-    "altura": 8.9,
-    "min": 8.11,
-    "max": 9.69,
+    "altura": 8.93,
+    "min": 8.13,
+    "max": 9.72,
     "error_medio_cm": 38
    },
    {
     "fecha": "2027-01-04",
     "dias": 14,
     "altura": 8.86,
-    "min": 8.05,
-    "max": 9.66,
+    "min": 8.06,
+    "max": 9.67,
     "error_medio_cm": 38
    }
   ]
