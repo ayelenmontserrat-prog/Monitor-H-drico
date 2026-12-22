@@ -3,15 +3,11 @@
  "rio": "Paraguay",
  "alerta": 6.5,
  "evacuacion": 7.0,
- "emitido": "2026-12-22 08:03",
- "ultimo_dato": "2026-12-21",
- "ultima_altura": 8.44,
+ "emitido": "2026-12-22 08:12",
+ "ultimo_dato": "2026-12-22",
+ "ultima_altura": 8.53,
  "nota": "Pronóstico encadenado: la variación de Las Palmas se calcula con la de Barranqueras (efecto de remanso del Paraná) y la de Puerto Bermejo, ajustada con los datos horarios de Las Palmas desde 2023.",
  "observado": [
-  {
-   "fecha": "2026-12-01",
-   "altura": 6.21
-  },
   {
    "fecha": "2026-12-02",
    "altura": 6.29
@@ -91,120 +87,124 @@
   {
    "fecha": "2026-12-21",
    "altura": 8.44
+  },
+  {
+   "fecha": "2026-12-22",
+   "altura": 8.53
   }
  ],
  "escenarios": {
   "con_lluvia": [
    {
-    "fecha": "2026-12-22",
+    "fecha": "2026-12-23",
     "dias": 1,
-    "altura": 8.45,
-    "min": 8.27,
-    "max": 8.63,
+    "altura": 8.58,
+    "min": 8.39,
+    "max": 8.76,
     "error_medio_cm": 8
    },
    {
-    "fecha": "2026-12-23",
-    "dias": 2,
-    "altura": 8.45,
-    "min": 8.14,
-    "max": 8.77,
-    "error_medio_cm": 14
-   },
-   {
     "fecha": "2026-12-24",
-    "dias": 3,
-    "altura": 8.62,
-    "min": 8.19,
-    "max": 9.05,
-    "error_medio_cm": 19
+    "dias": 2,
+    "altura": 8.59,
+    "min": 8.29,
+    "max": 8.89,
+    "error_medio_cm": 13
    },
    {
     "fecha": "2026-12-25",
-    "dias": 4,
-    "altura": 8.75,
-    "min": 8.23,
-    "max": 9.27,
-    "error_medio_cm": 24
+    "dias": 3,
+    "altura": 8.65,
+    "min": 8.24,
+    "max": 9.06,
+    "error_medio_cm": 18
    },
    {
     "fecha": "2026-12-26",
-    "dias": 5,
-    "altura": 8.93,
-    "min": 8.34,
-    "max": 9.52,
-    "error_medio_cm": 29
+    "dias": 4,
+    "altura": 8.75,
+    "min": 8.26,
+    "max": 9.24,
+    "error_medio_cm": 22
    },
    {
     "fecha": "2026-12-27",
-    "dias": 6,
-    "altura": 9.05,
-    "min": 8.51,
-    "max": 9.6,
-    "error_medio_cm": 26
-   },
-   {
-    "fecha": "2026-12-28",
-    "dias": 7,
-    "altura": 9.16,
-    "min": 8.63,
-    "max": 9.7,
-    "error_medio_cm": 25
-   },
-   {
-    "fecha": "2026-12-29",
-    "dias": 8,
-    "altura": 9.04,
-    "min": 8.5,
-    "max": 9.59,
-    "error_medio_cm": 24
-   },
-   {
-    "fecha": "2026-12-30",
-    "dias": 9,
-    "altura": 8.99,
-    "min": 8.37,
-    "max": 9.61,
+    "dias": 5,
+    "altura": 8.93,
+    "min": 8.35,
+    "max": 9.5,
     "error_medio_cm": 28
    },
    {
+    "fecha": "2026-12-28",
+    "dias": 6,
+    "altura": 8.97,
+    "min": 8.38,
+    "max": 9.56,
+    "error_medio_cm": 29
+   },
+   {
+    "fecha": "2026-12-29",
+    "dias": 7,
+    "altura": 9.03,
+    "min": 8.45,
+    "max": 9.6,
+    "error_medio_cm": 27
+   },
+   {
+    "fecha": "2026-12-30",
+    "dias": 8,
+    "altura": 8.94,
+    "min": 8.4,
+    "max": 9.48,
+    "error_medio_cm": 24
+   },
+   {
     "fecha": "2026-12-31",
-    "dias": 10,
-    "altura": 9.06,
-    "min": 8.36,
-    "max": 9.76,
-    "error_medio_cm": 32
+    "dias": 9,
+    "altura": 9.03,
+    "min": 8.41,
+    "max": 9.65,
+    "error_medio_cm": 28
    },
    {
     "fecha": "2027-01-01",
-    "dias": 11,
-    "altura": 9.04,
-    "min": 8.31,
-    "max": 9.77,
-    "error_medio_cm": 33
+    "dias": 10,
+    "altura": 9.0,
+    "min": 8.3,
+    "max": 9.7,
+    "error_medio_cm": 32
    },
    {
     "fecha": "2027-01-02",
-    "dias": 12,
-    "altura": 9.02,
-    "min": 8.25,
-    "max": 9.79,
-    "error_medio_cm": 36
+    "dias": 11,
+    "altura": 8.89,
+    "min": 8.15,
+    "max": 9.62,
+    "error_medio_cm": 33
    },
    {
     "fecha": "2027-01-03",
-    "dias": 13,
-    "altura": 8.93,
-    "min": 8.13,
-    "max": 9.72,
-    "error_medio_cm": 38
+    "dias": 12,
+    "altura": 8.82,
+    "min": 8.04,
+    "max": 9.59,
+    "error_medio_cm": 36
    },
    {
     "fecha": "2027-01-04",
+    "dias": 13,
+    "altura": 8.71,
+    "min": 7.91,
+    "max": 9.51,
+    "error_medio_cm": 38
+   },
+   {
+    "fecha": "2027-01-05",
     "dias": 14,
-    "altura": 8.86,
-    "min": 8.06,
-    "max": 9.67,
+    "altura": 8.63,
+    "min": 7.82,
+    "max": 9.44,
     "error_medio_cm": 38
    }
   ]
