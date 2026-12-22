@@ -5,9 +5,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap">
 <style>
-:root{--page:#EEF1F5;--surf:#FCFCFB;--surf2:#F2F5F8;--ink1:#0B0B0B;--ink2:#52514E;--ink3:#898781;--border:rgba(11,11,11,0.09);--grid:#E1E0D9;--base:#C3C2B7;--iguazu:#2A78D6;--parana:#1BAF7A;--paraguay:#4A3AA7;--uruguay:#0F8C9E;--bermejo:#EB6834;--crece-fg:#B07A00;--crece-bg:#FEF3DF;--baja-fg:#256ABF;--baja-bg:#EAF1FB;--eq-fg:#52514E;--eq-bg:#F4F4F2;--nd-fg:#898781;--nd-bg:#F2F2F0;--alert-fg:#C83030;--alert-bg:#FFF0EE;--alert-bd:#C83030;--radius:5px;--ff-cond:'Barlow Condensed','Arial Narrow',sans-serif;--ff-mono:'IBM Plex Mono','Courier New',monospace;--ff-body:'Inter',system-ui,sans-serif;}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#0D0D0D;--surf:#1A1A19;--surf2:#222220;--ink1:#FFFFFF;--ink2:#C3C2B7;--ink3:#898781;--border:rgba(255,255,255,0.09);--grid:#2C2C2A;--base:#383835;--iguazu:#3987E5;--parana:#199E70;--paraguay:#9085E9;--uruguay:#2CB5C8;--bermejo:#D95926;--crece-fg:#FAB219;--crece-bg:#231800;--baja-fg:#3987E5;--baja-bg:#091525;--eq-fg:#C3C2B7;--eq-bg:#202020;--nd-fg:#898781;--nd-bg:#1A1A18;--alert-fg:#E66767;--alert-bg:#1C0606;--alert-bd:#C83030;}}
-:root[data-theme="dark"]{--page:#0D0D0D;--surf:#1A1A19;--surf2:#222220;--ink1:#FFFFFF;--ink2:#C3C2B7;--ink3:#898781;--border:rgba(255,255,255,0.09);--grid:#2C2C2A;--base:#383835;--iguazu:#3987E5;--parana:#199E70;--paraguay:#9085E9;--uruguay:#2CB5C8;--bermejo:#D95926;--crece-fg:#FAB219;--crece-bg:#231800;--baja-fg:#3987E5;--baja-bg:#091525;--eq-fg:#C3C2B7;--eq-bg:#202020;--nd-fg:#898781;--nd-bg:#1A1A18;--alert-fg:#E66767;--alert-bg:#1C0606;--alert-bd:#C83030;}
+:root{--page:#EEF4F9;--surf:#FFFFFF;--surf2:#F4F8FB;--ink1:#1F2D3D;--ink2:#4A5B6E;--ink3:#8494A5;--border:rgba(31,45,61,0.08);--grid:#E4EBF2;--base:#C9D4DF;--iguazu:#3B8FD9;--parana:#2FA88A;--paraguay:#7A6BD6;--uruguay:#2BA3B6;--bermejo:#E8875A;--crece-fg:#B7791F;--crece-bg:#FFF4DE;--baja-fg:#2F74C0;--baja-bg:#E6F0FC;--eq-fg:#5B6B7C;--eq-bg:#EDF1F5;--nd-fg:#8494A5;--nd-bg:#F1F4F7;--alert-fg:#C24848;--alert-bg:#FDF1EF;--alert-bd:#E9A9A3;--radius:12px;--ff-cond:'Barlow Condensed','Arial Narrow',sans-serif;--ff-mono:'IBM Plex Mono','Courier New',monospace;--ff-body:'Inter',system-ui,sans-serif;}
 *,*::before,*::after{box-sizing:border-box;}html,body{margin:0;padding:0;}
 body{background:var(--page);color:var(--ink1);font-family:var(--ff-body);font-size:13px;line-height:1.5;-webkit-font-smoothing:antialiased;}
 .hdr{background:var(--surf);border-bottom:1px solid var(--border);padding:13px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
@@ -71,8 +69,33 @@ table.st tr.alerted:hover td{background:var(--alert-bg);filter:brightness(.97);}
 .hist-tab.on{border-color:var(--ink2);background:var(--surf2);color:var(--ink1);}
 footer{text-align:center;padding:16px;font-size:11px;color:var(--ink3);}
 .corebe-tag{display:inline-flex;align-items:center;gap:4px;font-family:var(--ff-cond);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:rgba(235,104,52,.1);color:var(--bermejo);border:1px solid rgba(235,104,52,.25);border-radius:3px;padding:1px 6px;margin-left:6px;}
+
+/* ---- Tema claro (dic 2026) ---- */
+body{background:linear-gradient(180deg,#E3EEF8 0,#EEF4F9 340px,#EEF4F9 100%);}
+.hdr{background:linear-gradient(115deg,#DDEBF8 0%,#EAF3FB 55%,#E4F4EF 100%);border-bottom:1px solid rgba(31,45,61,.06);padding:16px 24px;}
+.hdr-name{color:#1E4E79;}
+.hdr-dept,.hdr-hour{color:#5F7389;}
+.hdr-date{color:#1E4E79;}
+#btn-pronostico{background:#7A6BD6!important;border-radius:999px!important;padding:8px 16px!important;box-shadow:0 2px 10px rgba(122,107,214,.28);}
+#btn-pronostico:hover{background:#6A5BC9!important;}
+.alert-strip{background:#FDF4F2;border-bottom:1px solid #F3D6D1;padding:10px 24px;}
+.alert-pill{border-radius:999px;background:#fff;padding:2px 10px;}
+.alert-lbl{border-radius:999px;padding:2px 10px;}
+.stats{background:transparent;border-bottom:none;max-width:1080px;margin:16px auto 0;padding:0 16px;gap:10px;}
+.stat{background:var(--surf);border:none;border-radius:12px;box-shadow:0 1px 3px rgba(31,45,61,.06),0 6px 16px rgba(31,45,61,.05);}
+.stat:last-child{border-right:none;}
+.panel{border:none;box-shadow:0 1px 3px rgba(31,45,61,.06),0 8px 22px rgba(31,45,61,.06);}
+.rv-hdr{background:linear-gradient(90deg,var(--surf2),var(--surf));padding:11px 18px;}
+.rv-dot{width:12px;height:12px;box-shadow:0 0 0 3px rgba(255,255,255,.9),0 0 0 4px rgba(31,45,61,.08);}
+table.st th{background:#F7FAFC;}
+table.st tr:hover td{background:#F2F7FC;}
+.badge{border-radius:999px;padding:2px 11px;}
+.tog,.hist-tab{border-radius:999px;padding:3px 11px;}
+.tog.on{background:rgba(59,143,217,.10);}
+.corebe-tag{border-radius:999px;}
+footer{color:#8494A5;}
 </style>
-<header class="hdr"><div class="hdr-brand"><span class="hdr-name">MONITOR HÍDRICO</span><span class="hdr-dept">Altura de los Ríos</span></div><a id="btn-pronostico" href="./pronostico.html" style="font-family:var(--ff-cond);font-size:14px;font-weight:700;letter-spacing:.08em;color:#fff;background:#4A3AA7;text-decoration:none;padding:7px 12px;border-radius:5px;white-space:nowrap">PRONÓSTICO BARRANQUERAS →</a><div class="hdr-right"><div class="hdr-date" id="js-date"></div><div class="hdr-hour">Medición a las 0:00 hs · Bermejo: 8:00 hs (COREBE)</div></div></header>
+<header class="hdr"><div class="hdr-brand"><span class="hdr-name">MONITOR HÍDRICO</span><span class="hdr-dept">Altura de los Ríos</span></div><div class="hdr-right"><div class="hdr-date" id="js-date"></div><div class="hdr-hour">Medición a las 0:00 hs · Bermejo: 8:00 hs (COREBE)</div></div></header>
 <div class="alert-strip" id="js-alerts" hidden></div>
 <div class="stats" id="js-stats"></div>
 <div class="content"><div class="rivers" id="js-rivers"></div><div class="panel"><div class="sec-hd"><span class="sec-title">Histórico por río — serie completa</span></div><div id="js-hist-panels"></div></div><div class="panel"><div class="sec-hd"><span class="sec-title">Evolución por estación — seleccioná para comparar</span></div><div class="ch-ctrl" id="js-toggles"></div><div class="ch-area"><canvas id="js-chart"></canvas></div></div><div class="panel"><div class="sec-hd"><span class="sec-title">Máximos del período registrado</span></div><div class="rec-grid" id="js-records"></div></div></div>
@@ -299,10 +322,10 @@ function allSt(){
 }
 function buildChart(){
   const ctx=document.getElementById('js-chart').getContext('2d');
-  const dark=window.matchMedia('(prefers-color-scheme:dark)').matches||document.documentElement.getAttribute('data-theme')==='dark';
+  const dark=false;
   const COLS=dark?CAT_D:CAT_L;
-  const gc=dark?'#2C2C2A':'#E1E0D9';const bc=dark?'#383835':'#C3C2B7';
-  const tc2=dark?'#898781':'#898781';const txtc=dark?'#C3C2B7':'#52514E';
+  const gc=dark?'#2C2C2A':'#E4EBF2';const bc=dark?'#383835':'#C9D4DF';
+  const tc2=dark?'#898781':'#898781';const txtc=dark?'#C3C2B7':'#4A5B6E';
   const sets=allSt().filter(s=>active.has(s.n)).map((s,i)=>({
     label:s.n,data:s.r.map(v=>v===null?null:v),
     borderColor:COLS[i%COLS.length],backgroundColor:COLS[i%COLS.length]+'18',
