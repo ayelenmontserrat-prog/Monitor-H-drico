@@ -241,6 +241,16 @@ def pronostico_paraguay(Draw, D, RR, barr, emitido):
         p, lo, hi, mae = pronosticar(X, y, x0, B)
         b0 = float(B[tB])
         fb.append(dict(fecha=(tB + pd.Timedelta(days=k)).date().isoformat(), dias=k, altura=round(b0 + p, 2), min=round(b0 + p + lo, 2), max=round(b0 + p + hi, 2), error_medio_cm=round(mae * 100)))
+    # días 1 a 3: el modelo de Bermejo es débil a muy corto plazo, se combina con la tendencia de los últimos 3 días
+    ob = Draw["H_Bermejo"].dropna()
+    ult3 = ob[ob.index > tB - pd.Timedelta(days=4)]
+    if len(ult3) >= 3:
+        tend = float(np.clip((ult3.iloc[-1] - ult3.iloc[0]) / max((ult3.index[-1] - ult3.index[0]).days, 1), -0.4, 0.4))
+        for e in fb:
+            w = {1: 0.7, 2: 0.5, 3: 0.3}.get(e["dias"], 0)
+            if w:
+                t = float(B[tB]) + tend * e["dias"]; dlt = w * (t - e["altura"])
+                e.update(altura=round(e["altura"] + dlt, 2), min=round(e["min"] + dlt, 2), max=round(e["max"] + dlt, 2))
     guardar_estacion("bermejo", PY_EST["bermejo"], tB, B[tB], fb, Draw["H_Bermejo"], emitido,
                      "Modelo propio entrenado con alturas de Prefectura desde 1990 (Bermejo, Formosa, Pilcomayo), Barranqueras, Yacyretá y lluvia en las cuencas del Paraguay y el este del Chaco.")
     # --- Las Palmas (encadenada) ---
