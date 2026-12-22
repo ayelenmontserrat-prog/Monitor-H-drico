@@ -3,7 +3,7 @@
  "rio": "Paraguay",
  "alerta": 6.5,
  "evacuacion": 7.0,
- "emitido": "2026-12-22 08:12",
+ "emitido": "2026-12-22 08:15",
  "ultimo_dato": "2026-12-22",
  "ultima_altura": 8.53,
  "nota": "Pronóstico encadenado: la variación de Las Palmas se calcula con la de Barranqueras (efecto de remanso del Paraná) y la de Puerto Bermejo, ajustada con los datos horarios de Las Palmas desde 2023.",
@@ -98,9 +98,9 @@
    {
     "fecha": "2026-12-23",
     "dias": 1,
-    "altura": 8.58,
-    "min": 8.39,
-    "max": 8.76,
+    "altura": 8.56,
+    "min": 8.37,
+    "max": 8.74,
     "error_medio_cm": 8
    },
    {

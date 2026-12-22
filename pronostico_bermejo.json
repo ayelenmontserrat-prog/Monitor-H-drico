@@ -3,7 +3,7 @@
  "rio": "Paraguay",
  "alerta": 6.5,
  "evacuacion": 7.0,
- "emitido": "2026-12-22 08:12",
+ "emitido": "2026-12-22 08:15",
  "ultimo_dato": "2026-12-22",
  "ultima_altura": 7.86,
  "nota": "Modelo propio entrenado con alturas de Prefectura desde 1990 (Bermejo, Formosa, Pilcomayo), Barranqueras, Yacyretá y lluvia en las cuencas del Paraguay y el este del Chaco.",
@@ -98,9 +98,9 @@
    {
     "fecha": "2026-12-23",
     "dias": 1,
-    "altura": 8.33,
-    "min": 8.27,
-    "max": 8.48,
+    "altura": 8.13,
+    "min": 8.07,
+    "max": 8.28,
     "error_medio_cm": 9
    },
    {
@@ -114,9 +114,9 @@
    {
     "fecha": "2026-12-25",
     "dias": 3,
-    "altura": 8.43,
-    "min": 8.33,
-    "max": 8.62,
+    "altura": 8.42,
+    "min": 8.32,
+    "max": 8.61,
     "error_medio_cm": 15
    },
    {
