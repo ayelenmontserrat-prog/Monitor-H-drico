@@ -6,8 +6,8 @@ MARCA = 'id="btn-pronostico"'
 if MARCA in s:
     print("ya estaba"); raise SystemExit
 BTN = ('<a id="btn-pronostico" href="./pronostico.html" style="font-family:var(--ff-cond);font-size:14px;font-weight:700;'
-       'letter-spacing:.08em;color:#fff;background:#4A3AA7;text-decoration:none;padding:7px 12px;border-radius:5px;'
-       'white-space:nowrap">PRONÓSTICO BARRANQUERAS →</a>')
+       'letter-spacing:.08em;color:#fff;background:#7A6BD6;text-decoration:none;padding:8px 16px;border-radius:999px;'
+       'white-space:nowrap">PRONÓSTICO DE ALTURAS →</a>')
 ANCLA = '<div class="hdr-right">'
 if ANCLA not in s:
     print("no encontré el encabezado"); raise SystemExit(1)
