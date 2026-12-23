@@ -19,6 +19,7 @@ INA = "https://alerta.ina.gob.ar/pub/datos/datos"
 SERIES = {"H_Barr": (20, 2), "H_Ctes": (19, 2), "H_PPatria": (18, 2), "H_Itati": (17, 2),
           "H_Ituz": (15, 2), "Q_YacEf": (88, 4), "H_Pilco": (55, 2), "H_PIguazu": (9, 2), "H_Posadas": (14, 2),
           "H_Bermejo": (58, 2), "H_Formosa": (57, 2)}
+LP_ULTIMA = None  # (fecha_hora, altura) última lectura horaria de Las Palmas
 LP_SITE = 6511   # Paraguay - Las Palmas (RHN, horaria): se toma el promedio de 07 a 09 h
 ALERTA, EVAC = 6.00, 6.50
 HORIZ = range(1, 15)          # 14 días (el INA publica semana 1 y semana 2)
@@ -49,6 +50,8 @@ def actualizar_hidro(hoy):
         lines = [l for l in get(url).text.splitlines() if l[:1].isdigit()]
         d = pd.read_csv(io.StringIO("\n".join(lines)), header=None)
         t = pd.to_datetime(d[1]); v = pd.Series(d[3].values, index=t)
+        global LP_ULTIMA
+        LP_ULTIMA = (v.index[-1], float(v.iloc[-1])) if len(v) else None
         v = v[(v.index.hour >= 7) & (v.index.hour <= 9)]
         s = v.groupby(v.index.normalize()).mean()
         H = H.reindex(H.index.union(s.index)); H.loc[s.index, "H_LP"] = s.values
@@ -202,6 +205,25 @@ def ajuste_lectura(t0, h0, serie):
     return dict(fecha_hora=L["fecha_hora"], altura=L["altura"], esperado=round(esperado, 2), desvio=desvio)
 
 
+def lectura_py(nombre, t0, h0, serie):
+    """Lectura intradiaria (posterior a las 08 h del último dato) para Bermejo o Las Palmas.
+    Las Palmas la toma sola de los datos horarios del INA; Bermejo, de lectura_reciente.json (clave "bermejo").
+    Corrige 100 % el día 1, 50 % el día 2 y 25 % el día 3."""
+    L = None
+    if nombre == "laspalmas" and LP_ULTIMA: L = dict(fecha_hora=str(LP_ULTIMA[0])[:16], altura=LP_ULTIMA[1])
+    elif LECT.exists(): L = json.load(open(LECT)).get(nombre)
+    if not L or not serie: return {}
+    t = pd.Timestamp(L["fecha_hora"]); base = t0 + pd.Timedelta(hours=HORA_DATO)
+    if not (base + pd.Timedelta(hours=2) <= t < base + pd.Timedelta(days=1)): return {}
+    frac = (t - base) / pd.Timedelta(days=1)
+    esperado = h0 + (serie[0]["altura"] - h0) * frac
+    dv = float(np.clip(L["altura"] - esperado, -0.3, 0.3))
+    for e in serie:
+        w = {1: 1.0, 2: 0.5, 3: 0.25}.get(e["dias"], 0)
+        if w: e.update(altura=round(e["altura"] + w * dv, 2), min=round(e["min"] + w * dv, 2), max=round(e["max"] + w * dv, 2))
+    return dict(fecha_hora=L["fecha_hora"], altura=L["altura"], esperado=round(esperado, 2), desvio_cm=round(dv * 100))
+
+
 PY_EST = {"bermejo": dict(nombre="Puerto Bermejo", rio="Paraguay", alerta=6.50, evacuacion=7.00, col="H_Bermejo"),
           "laspalmas": dict(nombre="Las Palmas", rio="Paraguay", alerta=6.50, evacuacion=7.00, col="H_LP")}
 
@@ -216,12 +238,13 @@ def feats_py(D):
     return X
 
 
-def guardar_estacion(clave, cfg, t0, h0, filas, Dobs, emitido, nota):
+def guardar_estacion(clave, cfg, t0, h0, filas, Dobs, emitido, lect, nota):
     obs = Dobs.loc[t0 - pd.Timedelta(days=20):t0].dropna()
     res = dict(estacion=cfg["nombre"], rio=cfg["rio"], alerta=cfg["alerta"], evacuacion=cfg["evacuacion"], emitido=emitido,
                ultimo_dato=t0.date().isoformat(), ultima_altura=round(float(h0), 2), nota=nota,
                observado=[dict(fecha=i.date().isoformat(), altura=round(float(v), 2)) for i, v in obs.items()],
                escenarios=dict(con_lluvia=filas), etiquetas=dict(con_lluvia="Pronóstico"))
+    if lect: res["lectura"] = lect
     json.dump(res, open(BASE.parent / f"pronostico_{clave}.json", "w"), ensure_ascii=False, indent=1)
 
 
@@ -241,17 +264,22 @@ def pronostico_paraguay(Draw, D, RR, barr, emitido):
         p, lo, hi, mae = pronosticar(X, y, x0, B)
         b0 = float(B[tB])
         fb.append(dict(fecha=(tB + pd.Timedelta(days=k)).date().isoformat(), dias=k, altura=round(b0 + p, 2), min=round(b0 + p + lo, 2), max=round(b0 + p + hi, 2), error_medio_cm=round(mae * 100)))
-    # días 1 a 3: el modelo de Bermejo es débil a muy corto plazo, se combina con la tendencia de los últimos 3 días
+    # días 1 a 3: el modelo de Bermejo es débil a muy corto plazo, se combina con la tendencia reciente,
+    # amortiguada según cuánto se frena la suba (último cambio diario / anterior)
     ob = Draw["H_Bermejo"].dropna()
-    ult3 = ob[ob.index > tB - pd.Timedelta(days=4)]
-    if len(ult3) >= 3:
-        tend = float(np.clip((ult3.iloc[-1] - ult3.iloc[0]) / max((ult3.index[-1] - ult3.index[0]).days, 1), -0.4, 0.4))
+    ult = ob[ob.index > tB - pd.Timedelta(days=4)]
+    if len(ult) >= 3:
+        dd = ult.diff().dropna()
+        d1 = float(dd.iloc[-1]); d0 = float(dd.iloc[-2]) if len(dd) > 1 else d1
+        r = float(np.clip(d1 / d0, 0, 1)) if d0 * d1 > 0 else 0.5
+        d1 = float(np.clip(d1, -0.4, 0.4))
         for e in fb:
             w = {1: 0.7, 2: 0.5, 3: 0.3}.get(e["dias"], 0)
             if w:
-                t = float(B[tB]) + tend * e["dias"]; dlt = w * (t - e["altura"])
+                t = float(B[tB]) + sum(d1 * r ** j for j in range(1, e["dias"] + 1)); dlt = w * (t - e["altura"])
                 e.update(altura=round(e["altura"] + dlt, 2), min=round(e["min"] + dlt, 2), max=round(e["max"] + dlt, 2))
-    guardar_estacion("bermejo", PY_EST["bermejo"], tB, B[tB], fb, Draw["H_Bermejo"], emitido,
+    lect_b = lectura_py("bermejo", tB, float(B[tB]), fb)
+    guardar_estacion("bermejo", PY_EST["bermejo"], tB, B[tB], fb, Draw["H_Bermejo"], emitido, lect_b,
                      "Modelo propio entrenado con alturas de Prefectura desde 1990 (Bermejo, Formosa, Pilcomayo), Barranqueras, Yacyretá y lluvia en las cuencas del Paraguay y el este del Chaco.")
     # --- Las Palmas (encadenada) ---
     L = Draw["H_LP"]; tL = L.last_valid_index()
@@ -279,7 +307,8 @@ def pronostico_paraguay(Draw, D, RR, barr, emitido):
         half = 1.28 * sd + abs(coef[0]) * hB.get(f, 0) + abs(coef[1]) * hBa.get(f, 0)
         err = np.sqrt(mae_r ** 2 + (coef[0] * hB.get(f, 0) / 1.28) ** 2 + (coef[1] * hBa.get(f, 0) / 1.28) ** 2)
         fl.append(dict(fecha=f.date().isoformat(), dias=k, altura=round(a, 2), min=round(a - half, 2), max=round(a + half, 2), error_medio_cm=round(err * 100)))
-    guardar_estacion("laspalmas", PY_EST["laspalmas"], tL, L[tL], fl, Draw["H_LP"], emitido,
+    lect_l = lectura_py("laspalmas", tL, float(L[tL]), fl)
+    guardar_estacion("laspalmas", PY_EST["laspalmas"], tL, L[tL], fl, Draw["H_LP"], emitido, lect_l,
                      "Pronóstico encadenado: la variación de Las Palmas se calcula con la de Barranqueras (efecto de remanso del Paraná) y la de Puerto Bermejo, ajustada con los datos horarios de Las Palmas desde 2023.")
 
 
