@@ -3,7 +3,7 @@
  "rio": "Paraguay",
  "alerta": 6.5,
  "evacuacion": 7.0,
- "emitido": "2026-12-23 13:07",
+ "emitido": "2026-12-23 16:45",
  "ultimo_dato": "2026-12-23",
  "ultima_altura": 8.6,
  "nota": "Pronóstico encadenado: la variación de Las Palmas se calcula con la de Barranqueras (efecto de remanso del Paraná) y la de Puerto Bermejo, ajustada con los datos horarios de Las Palmas desde 2023.",
@@ -116,15 +116,15 @@
     "dias": 3,
     "altura": 8.69,
     "min": 8.31,
-    "max": 9.08,
+    "max": 9.07,
     "error_medio_cm": 17
    },
    {
     "fecha": "2026-12-27",
     "dias": 4,
     "altura": 8.79,
-    "min": 8.34,
-    "max": 9.25,
+    "min": 8.33,
+    "max": 9.24,
     "error_medio_cm": 20
    },
    {
@@ -132,71 +132,71 @@
     "dias": 5,
     "altura": 8.99,
     "min": 8.46,
-    "max": 9.52,
+    "max": 9.51,
     "error_medio_cm": 25
    },
    {
     "fecha": "2026-12-29",
     "dias": 6,
-    "altura": 9.02,
+    "altura": 9.01,
     "min": 8.47,
-    "max": 9.56,
+    "max": 9.55,
     "error_medio_cm": 26
    },
    {
     "fecha": "2026-12-30",
     "dias": 7,
-    "altura": 9.08,
-    "min": 8.5,
-    "max": 9.66,
+    "altura": 9.11,
+    "min": 8.53,
+    "max": 9.69,
     "error_medio_cm": 28
    },
    {
     "fecha": "2026-12-31",
     "dias": 8,
-    "altura": 9.02,
-    "min": 8.48,
-    "max": 9.56,
+    "altura": 9.03,
+    "min": 8.49,
+    "max": 9.57,
     "error_medio_cm": 24
    },
    {
     "fecha": "2027-01-01",
     "dias": 9,
-    "altura": 9.02,
-    "min": 8.4,
-    "max": 9.64,
+    "altura": 9.12,
+    "min": 8.5,
+    "max": 9.73,
     "error_medio_cm": 28
    },
    {
     "fecha": "2027-01-02",
     "dias": 10,
-    "altura": 8.93,
-    "min": 8.23,
-    "max": 9.63,
+    "altura": 9.05,
+    "min": 8.35,
+    "max": 9.75,
     "error_medio_cm": 32
    },
    {
     "fecha": "2027-01-03",
     "dias": 11,
-    "altura": 8.83,
-    "min": 8.1,
-    "max": 9.57,
+    "altura": 9.02,
+    "min": 8.28,
+    "max": 9.75,
     "error_medio_cm": 33
    },
    {
     "fecha": "2027-01-04",
     "dias": 12,
-    "altura": 8.84,
-    "min": 8.07,
-    "max": 9.62,
+    "altura": 8.97,
+    "min": 8.19,
+    "max": 9.74,
     "error_medio_cm": 36
    },
    {
     "fecha": "2027-01-05",
     "dias": 13,
-    "altura": 8.91,
-    "min": 8.1,
-    "max": 9.71,
+    "altura": 8.98,
+    "min": 8.18,
+    "max": 9.79,
     "error_medio_cm": 38
    },
    {
@@ -213,7 +213,7 @@
   "con_lluvia": "Pronóstico"
  },
  "lectura": {
-  "fecha_hora": "2026-12-23 11:00",
+  "fecha_hora": "2026-12-23 15:00",
   "altura": 8.6,
   "esperado": 8.6,
   "desvio_cm": 0
