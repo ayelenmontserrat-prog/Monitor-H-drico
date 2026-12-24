@@ -3,15 +3,11 @@
  "rio": "Paraguay",
  "alerta": 6.5,
  "evacuacion": 7.0,
- "emitido": "2026-12-23 16:45",
- "ultimo_dato": "2026-12-23",
- "ultima_altura": 8.6,
+ "emitido": "2026-12-24 16:41",
+ "ultimo_dato": "2026-12-24",
+ "ultima_altura": 8.63,
  "nota": "Pronóstico encadenado: la variación de Las Palmas se calcula con la de Barranqueras (efecto de remanso del Paraná) y la de Puerto Bermejo, ajustada con los datos horarios de Las Palmas desde 2023.",
  "observado": [
-  {
-   "fecha": "2026-12-03",
-   "altura": 6.37
-  },
   {
    "fecha": "2026-12-04",
    "altura": 6.4
@@ -91,120 +87,124 @@
   {
    "fecha": "2026-12-23",
    "altura": 8.6
+  },
+  {
+   "fecha": "2026-12-24",
+   "altura": 8.63
   }
  ],
  "escenarios": {
   "con_lluvia": [
    {
-    "fecha": "2026-12-24",
+    "fecha": "2026-12-25",
     "dias": 1,
-    "altura": 8.61,
-    "min": 8.43,
-    "max": 8.8,
+    "altura": 8.64,
+    "min": 8.46,
+    "max": 8.82,
     "error_medio_cm": 8
    },
    {
-    "fecha": "2026-12-25",
-    "dias": 2,
-    "altura": 8.63,
-    "min": 8.32,
-    "max": 8.94,
-    "error_medio_cm": 14
-   },
-   {
     "fecha": "2026-12-26",
-    "dias": 3,
-    "altura": 8.69,
-    "min": 8.31,
-    "max": 9.07,
-    "error_medio_cm": 17
+    "dias": 2,
+    "altura": 8.68,
+    "min": 8.38,
+    "max": 8.98,
+    "error_medio_cm": 13
    },
    {
     "fecha": "2026-12-27",
-    "dias": 4,
-    "altura": 8.79,
-    "min": 8.33,
-    "max": 9.24,
-    "error_medio_cm": 20
+    "dias": 3,
+    "altura": 8.72,
+    "min": 8.36,
+    "max": 9.07,
+    "error_medio_cm": 15
    },
    {
     "fecha": "2026-12-28",
-    "dias": 5,
-    "altura": 8.99,
-    "min": 8.46,
-    "max": 9.51,
-    "error_medio_cm": 25
+    "dias": 4,
+    "altura": 8.8,
+    "min": 8.41,
+    "max": 9.2,
+    "error_medio_cm": 17
    },
    {
     "fecha": "2026-12-29",
-    "dias": 6,
-    "altura": 9.01,
-    "min": 8.47,
-    "max": 9.55,
-    "error_medio_cm": 26
+    "dias": 5,
+    "altura": 9.0,
+    "min": 8.52,
+    "max": 9.48,
+    "error_medio_cm": 21
    },
    {
     "fecha": "2026-12-30",
-    "dias": 7,
-    "altura": 9.11,
-    "min": 8.53,
-    "max": 9.69,
-    "error_medio_cm": 28
+    "dias": 6,
+    "altura": 9.07,
+    "min": 8.62,
+    "max": 9.53,
+    "error_medio_cm": 20
    },
    {
     "fecha": "2026-12-31",
-    "dias": 8,
-    "altura": 9.03,
-    "min": 8.49,
-    "max": 9.57,
-    "error_medio_cm": 24
+    "dias": 7,
+    "altura": 9.09,
+    "min": 8.6,
+    "max": 9.58,
+    "error_medio_cm": 22
    },
    {
     "fecha": "2027-01-01",
-    "dias": 9,
-    "altura": 9.12,
-    "min": 8.5,
-    "max": 9.73,
-    "error_medio_cm": 28
+    "dias": 8,
+    "altura": 9.1,
+    "min": 8.56,
+    "max": 9.64,
+    "error_medio_cm": 24
    },
    {
     "fecha": "2027-01-02",
-    "dias": 10,
-    "altura": 9.05,
-    "min": 8.35,
+    "dias": 9,
+    "altura": 9.13,
+    "min": 8.51,
     "max": 9.75,
-    "error_medio_cm": 32
+    "error_medio_cm": 28
    },
    {
     "fecha": "2027-01-03",
-    "dias": 11,
-    "altura": 9.02,
-    "min": 8.28,
-    "max": 9.75,
-    "error_medio_cm": 33
+    "dias": 10,
+    "altura": 9.0,
+    "min": 8.3,
+    "max": 9.71,
+    "error_medio_cm": 32
    },
    {
     "fecha": "2027-01-04",
-    "dias": 12,
-    "altura": 8.97,
-    "min": 8.19,
-    "max": 9.74,
-    "error_medio_cm": 36
+    "dias": 11,
+    "altura": 8.98,
+    "min": 8.25,
+    "max": 9.71,
+    "error_medio_cm": 33
    },
    {
     "fecha": "2027-01-05",
-    "dias": 13,
-    "altura": 8.98,
-    "min": 8.18,
-    "max": 9.79,
-    "error_medio_cm": 38
+    "dias": 12,
+    "altura": 8.95,
+    "min": 8.17,
+    "max": 9.73,
+    "error_medio_cm": 36
    },
    {
     "fecha": "2027-01-06",
+    "dias": 13,
+    "altura": 8.91,
+    "min": 8.1,
+    "max": 9.71,
+    "error_medio_cm": 38
+   },
+   {
+    "fecha": "2027-01-07",
     "dias": 14,
-    "altura": 8.92,
-    "min": 8.11,
-    "max": 9.74,
+    "altura": 8.81,
+    "min": 7.98,
+    "max": 9.64,
     "error_medio_cm": 39
    }
   ]
@@ -213,9 +213,9 @@
   "con_lluvia": "Pronóstico"
  },
  "lectura": {
-  "fecha_hora": "2026-12-23 15:00",
-  "altura": 8.6,
-  "esperado": 8.6,
-  "desvio_cm": 0
+  "fecha_hora": "2026-12-24 15:00",
+  "altura": 8.64,
+  "esperado": 8.63,
+  "desvio_cm": 1
  }
 }
