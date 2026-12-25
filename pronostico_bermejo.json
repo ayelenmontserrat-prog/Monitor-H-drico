@@ -3,15 +3,11 @@
  "rio": "Paraguay",
  "alerta": 6.5,
  "evacuacion": 7.0,
- "emitido": "2026-12-24 16:41",
- "ultimo_dato": "2026-12-24",
- "ultima_altura": 8.13,
+ "emitido": "2026-12-25 12:13",
+ "ultimo_dato": "2026-12-25",
+ "ultima_altura": 8.23,
  "nota": "Modelo propio entrenado con alturas de Prefectura desde 1990 (Bermejo, Formosa, Pilcomayo), Barranqueras, Yacyretá y lluvia en las cuencas del Paraguay y el este del Chaco.",
  "observado": [
-  {
-   "fecha": "2026-12-04",
-   "altura": 5.36
-  },
   {
    "fecha": "2026-12-05",
    "altura": 5.46
@@ -91,120 +87,124 @@
   {
    "fecha": "2026-12-24",
    "altura": 8.13
+  },
+  {
+   "fecha": "2026-12-25",
+   "altura": 8.23
   }
  ],
  "escenarios": {
   "con_lluvia": [
    {
-    "fecha": "2026-12-25",
+    "fecha": "2026-12-26",
     "dias": 1,
-    "altura": 8.28,
-    "min": 8.22,
-    "max": 8.43,
+    "altura": 8.3,
+    "min": 8.24,
+    "max": 8.46,
     "error_medio_cm": 9
    },
    {
-    "fecha": "2026-12-26",
+    "fecha": "2026-12-27",
     "dias": 2,
-    "altura": 8.42,
-    "min": 8.33,
-    "max": 8.57,
+    "altura": 8.45,
+    "min": 8.36,
+    "max": 8.6,
     "error_medio_cm": 13
    },
    {
-    "fecha": "2026-12-27",
+    "fecha": "2026-12-28",
     "dias": 3,
-    "altura": 8.57,
-    "min": 8.46,
-    "max": 8.76,
+    "altura": 8.52,
+    "min": 8.42,
+    "max": 8.71,
     "error_medio_cm": 15
    },
    {
-    "fecha": "2026-12-28",
+    "fecha": "2026-12-29",
     "dias": 4,
-    "altura": 8.73,
-    "min": 8.59,
-    "max": 8.94,
+    "altura": 8.68,
+    "min": 8.54,
+    "max": 8.89,
     "error_medio_cm": 17
    },
    {
-    "fecha": "2026-12-29",
+    "fecha": "2026-12-30",
     "dias": 5,
-    "altura": 8.92,
-    "min": 8.76,
-    "max": 9.16,
+    "altura": 8.72,
+    "min": 8.56,
+    "max": 8.96,
     "error_medio_cm": 19
    },
    {
-    "fecha": "2026-12-30",
+    "fecha": "2026-12-31",
     "dias": 6,
-    "altura": 9.03,
-    "min": 8.86,
-    "max": 9.3,
+    "altura": 8.83,
+    "min": 8.65,
+    "max": 9.1,
     "error_medio_cm": 21
    },
    {
-    "fecha": "2026-12-31",
+    "fecha": "2027-01-01",
     "dias": 7,
-    "altura": 9.02,
-    "min": 8.79,
-    "max": 9.33,
+    "altura": 8.86,
+    "min": 8.62,
+    "max": 9.16,
     "error_medio_cm": 24
    },
    {
-    "fecha": "2027-01-01",
+    "fecha": "2027-01-02",
     "dias": 8,
-    "altura": 9.07,
-    "min": 8.79,
-    "max": 9.42,
+    "altura": 8.94,
+    "min": 8.66,
+    "max": 9.3,
     "error_medio_cm": 26
    },
    {
-    "fecha": "2027-01-02",
+    "fecha": "2027-01-03",
     "dias": 9,
-    "altura": 9.16,
-    "min": 8.87,
-    "max": 9.54,
+    "altura": 8.92,
+    "min": 8.63,
+    "max": 9.31,
     "error_medio_cm": 29
    },
    {
-    "fecha": "2027-01-03",
+    "fecha": "2027-01-04",
     "dias": 10,
-    "altura": 9.0,
-    "min": 8.67,
-    "max": 9.41,
+    "altura": 8.9,
+    "min": 8.57,
+    "max": 9.31,
     "error_medio_cm": 31
    },
    {
-    "fecha": "2027-01-04",
+    "fecha": "2027-01-05",
     "dias": 11,
-    "altura": 8.96,
-    "min": 8.61,
-    "max": 9.41,
+    "altura": 8.98,
+    "min": 8.63,
+    "max": 9.43,
     "error_medio_cm": 32
    },
    {
-    "fecha": "2027-01-05",
+    "fecha": "2027-01-06",
     "dias": 12,
-    "altura": 9.04,
-    "min": 8.66,
-    "max": 9.55,
+    "altura": 8.93,
+    "min": 8.55,
+    "max": 9.44,
     "error_medio_cm": 35
    },
    {
-    "fecha": "2027-01-06",
+    "fecha": "2027-01-07",
     "dias": 13,
-    "altura": 8.95,
-    "min": 8.51,
-    "max": 9.46,
+    "altura": 8.81,
+    "min": 8.38,
+    "max": 9.35,
     "error_medio_cm": 37
    },
    {
-    "fecha": "2027-01-07",
+    "fecha": "2027-01-08",
     "dias": 14,
-    "altura": 9.0,
-    "min": 8.48,
-    "max": 9.51,
+    "altura": 9.02,
+    "min": 8.5,
+    "max": 9.55,
     "error_medio_cm": 40
    }
   ]
