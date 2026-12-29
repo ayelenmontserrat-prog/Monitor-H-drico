@@ -3,7 +3,7 @@
  "rio": "Paraná",
  "alerta": 6.0,
  "evacuacion": 6.5,
- "emitido": "2026-12-28 20:32",
+ "emitido": "2026-12-29 09:50",
  "correccion": {
   "1": {
    "sesgo_cm": 4,
@@ -259,8 +259,8 @@
    {
     "fecha": "2026-12-30",
     "dias": 2,
-    "altura": 8.08,
-    "min": 7.98,
+    "altura": 8.07,
+    "min": 7.97,
     "max": 8.16,
     "error_medio_cm": 7
    },
@@ -283,115 +283,115 @@
    {
     "fecha": "2027-01-02",
     "dias": 5,
-    "altura": 7.8,
-    "min": 7.52,
-    "max": 8.08,
+    "altura": 7.81,
+    "min": 7.53,
+    "max": 8.09,
     "error_medio_cm": 18
    },
    {
     "fecha": "2027-01-03",
     "dias": 6,
-    "altura": 7.72,
-    "min": 7.4,
-    "max": 8.03,
+    "altura": 7.7,
+    "min": 7.38,
+    "max": 8.01,
     "error_medio_cm": 22
    },
    {
     "fecha": "2027-01-04",
     "dias": 7,
-    "altura": 7.67,
-    "min": 7.23,
-    "max": 8.1,
+    "altura": 7.62,
+    "min": 7.18,
+    "max": 8.05,
     "error_medio_cm": 25
    },
    {
     "fecha": "2027-01-05",
     "dias": 8,
-    "altura": 7.57,
-    "min": 7.01,
-    "max": 8.12,
+    "altura": 7.61,
+    "min": 7.05,
+    "max": 8.16,
     "error_medio_cm": 28
    },
    {
     "fecha": "2027-01-06",
     "dias": 9,
-    "altura": 7.79,
-    "min": 7.35,
-    "max": 8.13,
+    "altura": 7.77,
+    "min": 7.33,
+    "max": 8.11,
     "error_medio_cm": 31
    },
    {
     "fecha": "2027-01-07",
     "dias": 10,
-    "altura": 7.66,
-    "min": 7.14,
-    "max": 8.07,
+    "altura": 7.68,
+    "min": 7.16,
+    "max": 8.09,
     "error_medio_cm": 34
    },
    {
     "fecha": "2027-01-08",
     "dias": 11,
-    "altura": 7.54,
-    "min": 7.01,
-    "max": 7.99,
+    "altura": 7.65,
+    "min": 7.12,
+    "max": 8.1,
     "error_medio_cm": 36
    },
    {
     "fecha": "2027-01-09",
     "dias": 12,
-    "altura": 7.5,
-    "min": 6.97,
-    "max": 8.04,
+    "altura": 7.63,
+    "min": 7.1,
+    "max": 8.16,
     "error_medio_cm": 39
    },
    {
     "fecha": "2027-01-10",
     "dias": 13,
-    "altura": 7.49,
-    "min": 6.94,
-    "max": 8.1,
+    "altura": 7.64,
+    "min": 7.09,
+    "max": 8.25,
     "error_medio_cm": 41
    },
    {
     "fecha": "2027-01-11",
     "dias": 14,
-    "altura": 7.45,
-    "min": 6.9,
-    "max": 8.11,
+    "altura": 7.68,
+    "min": 7.14,
+    "max": 8.34,
     "error_medio_cm": 42
    }
   ]
  },
  "lluvia_7d_mm": {
   "PY_alto": {
-   "promedio": 22,
-   "gfs": 21,
-   "ecmwf": 23
+   "promedio": 27,
+   "gfs": 25,
+   "ecmwf": 30
   },
   "PY_medio": {
-   "promedio": 44,
-   "gfs": 38,
-   "ecmwf": 51
+   "promedio": 40,
+   "gfs": 25,
+   "ecmwf": 55
   },
   "Iguazu": {
-   "promedio": 56,
-   "gfs": 62,
-   "ecmwf": 49
+   "promedio": 54,
+   "gfs": 66,
+   "ecmwf": 42
   },
   "PR_alto": {
    "promedio": 21,
-   "gfs": 28,
-   "ecmwf": 15
+   "gfs": 24,
+   "ecmwf": 17
   },
   "PR_medio": {
-   "promedio": 77,
-   "gfs": 72,
-   "ecmwf": 82
+   "promedio": 62,
+   "gfs": 37,
+   "ecmwf": 88
   },
   "Chaco_E": {
-   "promedio": 87,
-   "gfs": 57,
-   "ecmwf": 117
+   "promedio": 93,
+   "gfs": 61,
+   "ecmwf": 125
   }
  }
 }
