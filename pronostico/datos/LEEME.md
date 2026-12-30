@@ -14,3 +14,4 @@
 - 25/12/2026: fila manual con el parte de Prefectura de las 08–09 h (se reemplaza con el dato oficial del INA).
 - 28/12/2026: fila manual con el parte de Prefectura de las 09–10 h (se reemplaza con el dato oficial del INA).
 - 29/12/2026: fila manual con el parte de Prefectura de las 06 h (se reemplaza con el dato oficial del INA).
+- 30/12/2026: fila manual con el parte de Prefectura de las 08–09 h (se reemplaza con el dato oficial del INA).
