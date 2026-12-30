@@ -23,5 +23,47 @@
   "semana2_error_medio_cm": 45,
   "nuestro_semana1_error_medio_cm": 13,
   "promedio_ambos_cm": 11.7
+ },
+ "semanal": {
+  "emitido": "2026-12-29",
+  "fuente": "Informe Arco Portuario",
+  "inicial": {
+   "fecha": "2026-12-29",
+   "altura": 8.1
+  },
+  "valores": [
+   {
+    "fecha": "2027-01-05",
+    "media": 8.28
+   },
+   {
+    "fecha": "2027-01-12",
+    "media": 7.93
+   },
+   {
+    "fecha": "2027-01-19",
+    "media": 7.25
+   },
+   {
+    "fecha": "2027-01-26",
+    "media": 6.95
+   },
+   {
+    "fecha": "2027-02-02",
+    "media": 6.9
+   },
+   {
+    "fecha": "2027-02-09",
+    "media": 6.95
+   },
+   {
+    "fecha": "2027-02-16",
+    "media": 6.75
+   },
+   {
+    "fecha": "2027-02-23",
+    "media": 6.63
+   }
+  ]
  }
 }

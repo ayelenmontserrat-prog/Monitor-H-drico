@@ -70,6 +70,12 @@ tr:hover td{background:#F2F7FC}
   <table id="tabla"></table>
   <p class="note">Más allá de 7 días el pronóstico es una tendencia: el error típico pasa de ±30 cm. Rango probable: 8 de cada 10 veces el valor real cayó dentro de ese intervalo en crecidas anteriores (2018–2026, río por encima de 5 m).</p>
  </section>
+ <section class="panel" id="sem-panel" style="display:none">
+  <span class="sec-title">Tendencia semanal del INA hasta fin de febrero</span>
+  <div class="ch" style="height:240px"><canvas id="chart-sem"></canvas></div>
+  <table id="tabla-sem"></table>
+  <p class="note" id="nota-sem"></p>
+ </section>
  <section class="panel">
   <span class="sec-title" id="lluvia-t">Lluvia pronosticada próximos 7 días por cuenca</span>
   <div class="rain" id="lluvia"></div>
@@ -134,6 +140,22 @@ Promise.all([fetch((EST?`pronostico_${EST}.json`:'pronostico.json')+'?'+Date.now
  ]},options:{maintainAspectRatio:false,interaction:{mode:'index',intersect:false},spanGaps:false,
   plugins:{legend:{labels:{color:tx,boxWidth:12,filter:i=>!i.text.startsWith('Rango')}},tooltip:{filter:i=>!i.dataset.label.startsWith('Rango')&&i.raw!=null,callbacks:{label:c=>`${c.dataset.label}: ${f2(c.raw)} m`}}},
   scales:{x:{grid:{color:g},ticks:{color:tx}},y:{grid:{color:g},ticks:{color:tx,callback:v=>f2(v)},title:{display:true,text:'Altura (m)',color:tx}}}}});
+ // tendencia semanal INA
+ const S=I&&I.semanal;
+ if(S&&S.valores&&S.valores.length){
+  document.getElementById('sem-panel').style.display='';
+  const sf=[S.inicial.fecha,...S.valores.map(v=>v.fecha)],sv=[S.inicial.altura,...S.valores.map(v=>v.media)];
+  document.getElementById('tabla-sem').innerHTML=`<tr><th>Semana</th>${S.valores.map(v=>`<th>${dm(v.fecha)}</th>`).join('')}</tr><tr><td>Altura media</td>${S.valores.map(v=>`<td class="${cls(v.media,A,E)}">${f2(v.media)}</td>`).join('')}</tr>`;
+  const bajo=S.valores.find(v=>v.media<E);
+  document.getElementById('nota-sem').innerHTML=`Alturas <b>medias semanales</b> estimadas por el INA (${S.fuente}, emitido el ${dm(S.emitido)}); el primer punto es la lectura de Prefectura del ${dm(S.inicial.fecha)} (${f2(S.inicial.altura)} m). No son valores diarios: indican la tendencia general. `+(bajo?`Bajaría del nivel de evacuación en la semana del ${dm(bajo.fecha)}.`:`<span class="ev">Se mantendría en nivel de evacuación durante todo el período</span> (hasta el ${dm(S.valores[S.valores.length-1].fecha)}).`);
+  new Chart(document.getElementById('chart-sem'),{type:'line',data:{labels:sf.map(dm),datasets:[
+   {label:'INA · media semanal',data:sv,borderColor:CS('--ina'),backgroundColor:CS('--ina'),borderWidth:2.5,pointRadius:4,tension:.3},
+   {label:'Alerta',data:sf.map(()=>A),borderColor:CS('--al'),borderWidth:1.2,pointRadius:0},
+   {label:'Evacuación',data:sf.map(()=>E),borderColor:CS('--ev'),borderWidth:1.2,pointRadius:0}
+  ]},options:{maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+   plugins:{legend:{labels:{color:CS('--ink2'),boxWidth:12}},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${f2(c.raw)} m`}}},
+   scales:{x:{grid:{color:CS('--grid')},ticks:{color:CS('--ink2')}},y:{grid:{color:CS('--grid')},ticks:{color:CS('--ink2'),callback:v=>f2(v)},title:{display:true,text:'Altura (m)',color:CS('--ink2')}}}}});
+ }
 }).catch(e=>{document.querySelector('.content').insertAdjacentHTML('afterbegin',`<div class="panel">No se pudo cargar el pronóstico (${e}).</div>`)});
 </script>
 </body>
