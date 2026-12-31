@@ -3,7 +3,7 @@
  "rio": "Paraguay",
  "alerta": 6.5,
  "evacuacion": 7.0,
- "emitido": "2026-12-31 07:54",
+ "emitido": "2026-12-31 07:58",
  "ultimo_dato": "2026-12-30",
  "ultima_altura": 8.96,
  "nota": "Pronóstico encadenado: la variación de Las Palmas se calcula con la de Barranqueras (efecto de remanso del Paraná) y la de Puerto Bermejo, ajustada con los datos horarios de Las Palmas desde 2023.",
@@ -124,87 +124,87 @@
     "dias": 4,
     "altura": 8.95,
     "min": 8.61,
-    "max": 9.29,
+    "max": 9.28,
     "error_medio_cm": 15
    },
    {
     "fecha": "2027-01-04",
     "dias": 5,
-    "altura": 8.86,
-    "min": 8.49,
-    "max": 9.23,
+    "altura": 8.89,
+    "min": 8.52,
+    "max": 9.25,
     "error_medio_cm": 16
    },
    {
     "fecha": "2027-01-05",
     "dias": 6,
-    "altura": 8.79,
-    "min": 8.39,
-    "max": 9.19,
+    "altura": 8.85,
+    "min": 8.46,
+    "max": 9.25,
     "error_medio_cm": 17
    },
    {
     "fecha": "2027-01-06",
     "dias": 7,
-    "altura": 8.66,
-    "min": 8.23,
-    "max": 9.08,
+    "altura": 8.7,
+    "min": 8.27,
+    "max": 9.13,
     "error_medio_cm": 18
    },
    {
     "fecha": "2027-01-07",
     "dias": 8,
-    "altura": 8.57,
-    "min": 8.07,
-    "max": 9.07,
+    "altura": 8.65,
+    "min": 8.15,
+    "max": 9.15,
     "error_medio_cm": 22
    },
    {
     "fecha": "2027-01-08",
     "dias": 9,
-    "altura": 8.58,
-    "min": 8.01,
-    "max": 9.14,
+    "altura": 8.61,
+    "min": 8.05,
+    "max": 9.18,
     "error_medio_cm": 24
    },
    {
     "fecha": "2027-01-09",
     "dias": 10,
-    "altura": 8.58,
-    "min": 7.94,
-    "max": 9.22,
+    "altura": 8.61,
+    "min": 7.98,
+    "max": 9.25,
     "error_medio_cm": 28
    },
    {
     "fecha": "2027-01-10",
     "dias": 11,
-    "altura": 8.56,
-    "min": 7.86,
-    "max": 9.26,
+    "altura": 8.66,
+    "min": 7.95,
+    "max": 9.36,
     "error_medio_cm": 31
    },
    {
     "fecha": "2027-01-11",
     "dias": 12,
-    "altura": 8.55,
-    "min": 7.82,
-    "max": 9.27,
+    "altura": 8.65,
+    "min": 7.92,
+    "max": 9.37,
     "error_medio_cm": 33
    },
    {
     "fecha": "2027-01-12",
     "dias": 13,
-    "altura": 8.51,
-    "min": 7.74,
-    "max": 9.28,
+    "altura": 8.6,
+    "min": 7.84,
+    "max": 9.37,
     "error_medio_cm": 36
    },
    {
     "fecha": "2027-01-13",
     "dias": 14,
-    "altura": 8.45,
-    "min": 7.64,
-    "max": 9.27,
+    "altura": 8.61,
+    "min": 7.79,
+    "max": 9.42,
     "error_medio_cm": 39
    }
   ]
