@@ -3,15 +3,11 @@
  "rio": "Paraguay",
  "alerta": 6.5,
  "evacuacion": 7.0,
- "emitido": "2026-12-31 17:42",
- "ultimo_dato": "2026-12-31",
- "ultima_altura": 9.0,
+ "emitido": "2027-01-01 18:01",
+ "ultimo_dato": "2027-01-01",
+ "ultima_altura": 8.97,
  "nota": "Pronóstico encadenado: la variación de Las Palmas se calcula con la de Barranqueras (efecto de remanso del Paraná) y la de Puerto Bermejo, ajustada con los datos horarios de Las Palmas desde 2023.",
  "observado": [
-  {
-   "fecha": "2026-12-11",
-   "altura": 6.28
-  },
   {
    "fecha": "2026-12-12",
    "altura": 6.34
@@ -91,120 +87,116 @@
   {
    "fecha": "2026-12-31",
    "altura": 9.0
+  },
+  {
+   "fecha": "2027-01-01",
+   "altura": 8.97
   }
  ],
  "escenarios": {
   "con_lluvia": [
    {
-    "fecha": "2027-01-01",
-    "dias": 1,
-    "altura": 9.0,
-    "min": 8.83,
-    "max": 9.16,
-    "error_medio_cm": 7
-   },
-   {
     "fecha": "2027-01-02",
-    "dias": 2,
+    "dias": 1,
     "altura": 8.94,
-    "min": 8.68,
-    "max": 9.2,
-    "error_medio_cm": 12
+    "min": 8.76,
+    "max": 9.12,
+    "error_medio_cm": 8
    },
    {
     "fecha": "2027-01-03",
-    "dias": 3,
-    "altura": 8.86,
-    "min": 8.54,
-    "max": 9.18,
-    "error_medio_cm": 14
+    "dias": 2,
+    "altura": 8.84,
+    "min": 8.56,
+    "max": 9.12,
+    "error_medio_cm": 12
    },
    {
     "fecha": "2027-01-04",
-    "dias": 4,
-    "altura": 8.77,
-    "min": 8.4,
-    "max": 9.14,
-    "error_medio_cm": 16
+    "dias": 3,
+    "altura": 8.73,
+    "min": 8.39,
+    "max": 9.08,
+    "error_medio_cm": 15
    },
    {
     "fecha": "2027-01-05",
-    "dias": 5,
-    "altura": 8.73,
-    "min": 8.33,
-    "max": 9.14,
+    "dias": 4,
+    "altura": 8.71,
+    "min": 8.31,
+    "max": 9.12,
     "error_medio_cm": 17
    },
    {
     "fecha": "2027-01-06",
-    "dias": 6,
-    "altura": 8.61,
-    "min": 8.18,
-    "max": 9.04,
-    "error_medio_cm": 18
+    "dias": 5,
+    "altura": 8.59,
+    "min": 8.15,
+    "max": 9.03,
+    "error_medio_cm": 19
    },
    {
     "fecha": "2027-01-07",
-    "dias": 7,
-    "altura": 8.51,
-    "min": 8.03,
-    "max": 8.99,
+    "dias": 6,
+    "altura": 8.45,
+    "min": 7.97,
+    "max": 8.92,
     "error_medio_cm": 21
    },
    {
     "fecha": "2027-01-08",
-    "dias": 8,
-    "altura": 8.48,
-    "min": 7.95,
-    "max": 9.02,
-    "error_medio_cm": 23
+    "dias": 7,
+    "altura": 8.45,
+    "min": 7.94,
+    "max": 8.96,
+    "error_medio_cm": 22
    },
    {
     "fecha": "2027-01-09",
-    "dias": 9,
-    "altura": 8.5,
-    "min": 7.89,
-    "max": 9.12,
+    "dias": 8,
+    "altura": 8.43,
+    "min": 7.84,
+    "max": 9.02,
     "error_medio_cm": 27
    },
    {
     "fecha": "2027-01-10",
-    "dias": 10,
-    "altura": 8.52,
-    "min": 7.83,
-    "max": 9.22,
+    "dias": 9,
+    "altura": 8.43,
+    "min": 7.75,
+    "max": 9.11,
     "error_medio_cm": 31
    },
    {
     "fecha": "2027-01-11",
-    "dias": 11,
-    "altura": 8.53,
-    "min": 7.8,
-    "max": 9.25,
+    "dias": 10,
+    "altura": 8.43,
+    "min": 7.71,
+    "max": 9.15,
     "error_medio_cm": 33
    },
    {
     "fecha": "2027-01-12",
-    "dias": 12,
-    "altura": 8.48,
-    "min": 7.7,
-    "max": 9.25,
-    "error_medio_cm": 36
+    "dias": 11,
+    "altura": 8.4,
+    "min": 7.62,
+    "max": 9.18,
+    "error_medio_cm": 35
    },
    {
     "fecha": "2027-01-13",
-    "dias": 13,
-    "altura": 8.48,
-    "min": 7.66,
-    "max": 9.29,
-    "error_medio_cm": 39
+    "dias": 12,
+    "altura": 8.38,
+    "min": 7.55,
+    "max": 9.2,
+    "error_medio_cm": 38
    },
    {
     "fecha": "2027-01-14",
-    "dias": 14,
-    "altura": 8.35,
-    "min": 7.5,
-    "max": 9.19,
+    "dias": 13,
+    "altura": 8.24,
+    "min": 7.39,
+    "max": 9.09,
     "error_medio_cm": 40
    }
   ]
@@ -213,9 +205,9 @@
   "con_lluvia": "Pronóstico"
  },
  "lectura": {
-  "fecha_hora": "2026-12-31 15:00",
-  "altura": 9.0,
-  "esperado": 9.0,
-  "desvio_cm": 0
+  "fecha_hora": "2027-01-01 16:00",
+  "altura": 8.97,
+  "esperado": 8.95,
+  "desvio_cm": 2
  }
 }
