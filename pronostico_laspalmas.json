@@ -3,7 +3,7 @@
  "rio": "Paraguay",
  "alerta": 6.5,
  "evacuacion": 7.0,
- "emitido": "2027-01-01 18:01",
+ "emitido": "2027-01-01 21:39",
  "ultimo_dato": "2027-01-01",
  "ultima_altura": 8.97,
  "nota": "Pronóstico encadenado: la variación de Las Palmas se calcula con la de Barranqueras (efecto de remanso del Paraná) y la de Puerto Bermejo, ajustada con los datos horarios de Las Palmas desde 2023.",
@@ -98,105 +98,113 @@
    {
     "fecha": "2027-01-02",
     "dias": 1,
-    "altura": 8.94,
+    "altura": 8.92,
     "min": 8.76,
-    "max": 9.12,
-    "error_medio_cm": 8
+    "max": 9.08,
+    "error_medio_cm": 7
    },
    {
     "fecha": "2027-01-03",
     "dias": 2,
-    "altura": 8.84,
-    "min": 8.56,
-    "max": 9.12,
-    "error_medio_cm": 12
+    "altura": 8.83,
+    "min": 8.57,
+    "max": 9.08,
+    "error_medio_cm": 11
    },
    {
     "fecha": "2027-01-04",
     "dias": 3,
-    "altura": 8.73,
-    "min": 8.39,
-    "max": 9.08,
-    "error_medio_cm": 15
+    "altura": 8.77,
+    "min": 8.45,
+    "max": 9.09,
+    "error_medio_cm": 14
    },
    {
     "fecha": "2027-01-05",
     "dias": 4,
-    "altura": 8.71,
-    "min": 8.31,
-    "max": 9.12,
-    "error_medio_cm": 17
+    "altura": 8.73,
+    "min": 8.36,
+    "max": 9.1,
+    "error_medio_cm": 16
    },
    {
     "fecha": "2027-01-06",
     "dias": 5,
-    "altura": 8.59,
-    "min": 8.15,
-    "max": 9.03,
-    "error_medio_cm": 19
+    "altura": 8.71,
+    "min": 8.31,
+    "max": 9.11,
+    "error_medio_cm": 17
    },
    {
     "fecha": "2027-01-07",
     "dias": 6,
-    "altura": 8.45,
-    "min": 7.97,
-    "max": 8.92,
-    "error_medio_cm": 21
+    "altura": 8.6,
+    "min": 8.17,
+    "max": 9.03,
+    "error_medio_cm": 18
    },
    {
     "fecha": "2027-01-08",
     "dias": 7,
-    "altura": 8.45,
-    "min": 7.94,
-    "max": 8.96,
-    "error_medio_cm": 22
+    "altura": 8.47,
+    "min": 7.99,
+    "max": 8.95,
+    "error_medio_cm": 21
    },
    {
     "fecha": "2027-01-09",
     "dias": 8,
-    "altura": 8.43,
-    "min": 7.84,
-    "max": 9.02,
-    "error_medio_cm": 27
+    "altura": 8.39,
+    "min": 7.86,
+    "max": 8.93,
+    "error_medio_cm": 23
    },
    {
     "fecha": "2027-01-10",
     "dias": 9,
-    "altura": 8.43,
-    "min": 7.75,
-    "max": 9.11,
-    "error_medio_cm": 31
+    "altura": 8.39,
+    "min": 7.78,
+    "max": 9.01,
+    "error_medio_cm": 27
    },
    {
     "fecha": "2027-01-11",
     "dias": 10,
-    "altura": 8.43,
-    "min": 7.71,
+    "altura": 8.46,
+    "min": 7.76,
     "max": 9.15,
-    "error_medio_cm": 33
+    "error_medio_cm": 31
    },
    {
     "fecha": "2027-01-12",
     "dias": 11,
-    "altura": 8.4,
-    "min": 7.62,
-    "max": 9.18,
-    "error_medio_cm": 35
+    "altura": 8.48,
+    "min": 7.76,
+    "max": 9.21,
+    "error_medio_cm": 33
    },
    {
     "fecha": "2027-01-13",
     "dias": 12,
-    "altura": 8.38,
-    "min": 7.55,
-    "max": 9.2,
-    "error_medio_cm": 38
+    "altura": 8.45,
+    "min": 7.67,
+    "max": 9.22,
+    "error_medio_cm": 36
    },
    {
     "fecha": "2027-01-14",
     "dias": 13,
-    "altura": 8.24,
+    "altura": 8.34,
+    "min": 7.52,
+    "max": 9.15,
+    "error_medio_cm": 39
+   },
+   {
+    "fecha": "2027-01-15",
+    "dias": 14,
+    "altura": 8.23,
     "min": 7.39,
-    "max": 9.09,
+    "max": 9.07,
     "error_medio_cm": 40
    }
   ]
@@ -205,9 +213,9 @@
   "con_lluvia": "Pronóstico"
  },
  "lectura": {
-  "fecha_hora": "2027-01-01 16:00",
-  "altura": 8.97,
-  "esperado": 8.95,
+  "fecha_hora": "2027-01-01 20:00",
+  "altura": 8.95,
+  "esperado": 8.93,
   "desvio_cm": 2
  }
 }
