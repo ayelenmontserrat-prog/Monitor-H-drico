@@ -17,3 +17,4 @@
 - 30/12/2026: fila manual con el parte de Prefectura de las 08–09 h (se reemplaza con el dato oficial del INA).
 - 31/12/2026: fila manual con el parte de Prefectura de las 06 h (se reemplaza con el dato oficial del INA).
 - PY_medio 29/12 = 14 mm y 30/12 = 45 mm: corregido con SYNOP (Pilar 69/71, Concepción 0/68, Mcal. Estigarribia 0/41, Formosa 7/31, Asunción 0/22). El análisis de modelos daba 2 y 10 mm.
+- 01/01/2027: fila manual con el parte de Prefectura de la noche (18–21 h), se reemplaza con el dato oficial del INA.
